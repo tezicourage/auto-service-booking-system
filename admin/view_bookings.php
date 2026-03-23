@@ -28,7 +28,7 @@ $bookings = $conn->query($query);
     </style>
 </head>
 <body>
-    <?php include("include/sidebar.php"); ?>
+    <?php include("includes/sidebar.php"); ?>
     <div class="main-content">
         <h1>Service Requests</h1>
         <div class="table-container">

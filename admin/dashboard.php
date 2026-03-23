@@ -107,7 +107,7 @@ $count_users = $conn->query("SELECT id FROM users WHERE role='user'")->num_rows;
 <body>
 
     <!-- INCLUDE THE REUSABLE SIDEBAR -->
-    <?php include("include/sidebar.php"); ?>
+    <?php include("includes/sidebar.php"); ?>
 
     <!-- MAIN CONTENT -->
     <div class="main-content">

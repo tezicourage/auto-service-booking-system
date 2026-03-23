@@ -1,0 +1,85 @@
+/* ==========================================
+   MASTER DESIGN SYSTEM (CSS VARIABLES)
+   ========================================== */
+:root {
+    /* Brand Colors */
+    --primary-red: #c0392b;
+    --secondary-red: #e74c3c;
+    --primary-blue: #004aad;
+    --dark-bg: #1a1a1a;
+    --light-bg: #f4f6f9;
+    
+    /* Status Colors */
+    --success: #27ae60;
+    --warning: #f1c40f;
+    --danger: #e74c3c;
+    --info: #3498db;
+
+    /* Text Colors */
+    --text-main: #333333;
+    --text-muted: #777777;
+    --text-white: #ffffff;
+
+    /* Layout & Spacing */
+    --sidebar-width: 260px;
+    --radius-lg: 15px;
+    --radius-md: 8px;
+    --shadow: 0 4px 15px rgba(0,0,0,0.08);
+    --transition: 0.3s ease;
+}
+
+/* Base Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--light-bg); color: var(--text-main); line-height: 1.6; }
+a { text-decoration: none; transition: var(--transition); }
+
+/* ==========================================
+   REUSABLE UTILITY CLASSES
+   ========================================== */
+.container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 20px 0; }
+
+.card { 
+    background: white; 
+    padding: 25px; 
+    border-radius: var(--radius-lg); 
+    box-shadow: var(--shadow);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+}
+
+.btn-primary { background: var(--primary-blue); color: white; }
+.btn-primary:hover { background: var(--primary-red); transform: translateY(-2px); }
+
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   RESPONSIVE GRID SYSTEM
+   ========================================== */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Responsive Table Wrapper */
+.table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Mobile View Adjustments */
+@media (max-width: 768px) {
+    .sidebar { width: 100% !important; height: auto !important; position: relative !important; }
+    .main-content { margin-left: 0 !important; width: 100% !important; padding: 20px !important; }
+}
