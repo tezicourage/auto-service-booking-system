@@ -10,7 +10,7 @@ include("config/db.php");
 body{
 font-family: 'Segoe UI', sans-serif;
 margin:0;
-background:url("what.jpeg");
+background:url("assets/images/what.jpeg");
 background-size:cover;
 background-position:center;
 }
@@ -178,7 +178,7 @@ opacity:0.9;
 <!-- PARTS -->
 
 <div class="part-card">
-<img src="da.jpeg">
+<img src="assets/images/da.jpeg">
 <span class="stock">In Stock</span>
 <h3>Engine</h3>
 <p>High quality car engine</p>
@@ -186,7 +186,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="mir.jpeg">
+<img src="assets/images/mir.jpeg">
 <span class="stock">In Stock</span>
 <h3>Head Lamp</h3>
 <p>Durable car head lamp</p>
@@ -194,7 +194,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="net.jpeg">
+<img src="assets/images/net.jpeg">
 <span class="stock">In Stock</span>
 <h3>Engine Plug</h3>
 <p>Strong engine plug</p>
@@ -202,7 +202,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="nit.jpeg">
+<img src="assets/images/nit.jpeg">
 <span class="stock">In Stock</span>
 <h3>Crank Shaft</h3>
 <p>Strong crank shaft</p>
@@ -210,7 +210,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="pat.jpeg">
+<img src="assets/images/pat.jpeg">
 <span class="stock low">Low Stock</span>
 <h3>Brake Pad</h3>
 <p>High performance brake pad</p>
@@ -218,7 +218,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="sa.jpeg">
+<img src="assets/images/sa.jpeg">
 <span class="stock">In Stock</span>
 <h3>Car Battery</h3>
 <p>Strong car battery</p>
@@ -226,7 +226,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="door.jpeg">
+<img src="assets/images/door.jpeg">
 <span class="stock">In Stock</span>
 <h3>Car Door</h3>
 <p>Strong car doors</p>
@@ -234,7 +234,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="shell.jpeg">
+<img src="assets/images/shell.jpeg">
 <span class="stock">In Stock</span>
 <h3>Engine Oil</h3>
 <p>High quality oil</p>
@@ -242,7 +242,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="15.jpeg">
+<img src="assets/images/15.jpeg">
 <span class="stock">In Stock</span>
 <h3>Wheel End</h3>
 <p>Durable wheel component</p>
@@ -250,7 +250,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="wha.jpeg">
+<img src="assets/images/wha.jpeg">
 <span class="stock">In Stock</span>
 <h3>Shock Absorber</h3>
 <p>Strong suspension system</p>
@@ -258,7 +258,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="window.jpeg">
+<img src="assets/images/window.jpeg">
 <span class="stock">In Stock</span>
 <h3>Window Glass</h3>
 <p>Clear durable glass</p>
@@ -266,7 +266,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="13.jpeg">
+<img src="assets/images/13.jpeg">
 <span class="stock">In Stock</span>
 <h3>Windshield</h3>
 <p>High quality windshield</p>
@@ -274,7 +274,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="widh.jpeg">
+<img src="assets/images/widh.jpeg">
 <span class="stock">In Stock</span>
 <h3>Car Tires</h3>
 <p>Strong durable tires</p>
@@ -284,7 +284,7 @@ opacity:0.9;
 <!-- NEW PARTS -->
 
 <div class="part-card">
-<img src="streering.jpeg">
+<img src="assets/images/streering.jpeg">
 <span class="stock">In Stock</span>
 <h3>Steering Wheel</h3>
 <p>Smooth and durable steering</p>
@@ -292,7 +292,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="car lamp.jpeg">
+<img src="assets/images/car lamp.jpeg">
 <span class="stock">In Stock</span>
 <h3>Car Lamp</h3>
 <p>Bright lighting system</p>
@@ -300,7 +300,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="ex.jpeg">
+<img src="assets/images/ex.jpeg">
 <span class="stock">In Stock</span>
 <h3>Car Horn</h3>
 <p>Loud and clear horn</p>
@@ -308,7 +308,7 @@ opacity:0.9;
 </div>
 
 <div class="part-card">
-<img src="horn.jpeg">
+<img src="assets/images/horn.jpeg">
 <span class="stock low">Low Stock</span>
 <h3>Exhaust Pipe</h3>
 <p>Heat resistant exhaust</p>

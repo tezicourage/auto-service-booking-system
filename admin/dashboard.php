@@ -1,7 +1,8 @@
 <?php
 session_start();
+// ✅ Fixed path to login
 if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'admin'){
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit();
 }
 ?>
@@ -163,7 +164,7 @@ body {
 
     <div class="right">
         <span>Welcome, <?php echo $_SESSION['user_name']; ?></span>
-        <a href="index.php">Logout</a>
+        <a href="../logout.php">Logout</a>
     </div>
 </div>
 
@@ -178,21 +179,21 @@ body {
         <div class="icon">📋</div>
         <h3>All Bookings</h3>
         <p>View all customer repair requests and monitor activity.</p>
-        <a href="see.php">Open</a>
+        <a href="view_bookings.php">Open</a>
     </div>
 
     <div class="card">
         <div class="icon">🧑‍🔧</div>
         <h3>Assign Mechanics</h3>
         <p>Assign available mechanics to pending repair jobs.</p>
-        <a href="see.php">Assign Now</a>
+        <a href="assign.php">Assign Now</a>
     </div>
 
     <div class="card">
         <div class="icon">📦</div>
         <h3>Manage Inventory</h3>
         <p>Track spare parts, tools, and stock availability.</p>
-        <a href="manage_inventory.php">Manage</a>
+        <a href="../inventory.php">Manage</a>
     </div>
 
 </div>

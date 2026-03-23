@@ -1,10 +1,10 @@
 <?php
 session_start();
-include("config/db.php");
+include("../config/db.php");
 
 // ================= SECURITY =================
 if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'admin'){
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit();
 }
 
@@ -30,7 +30,7 @@ if(isset($_POST['assign'])){
         $stmt2->bind_param("i", $mechanic_id);
         $stmt2->execute();
 
-        header("Location: see.php");
+        header("Location: view_bookings.php")
         exit();
 
     } else {

@@ -47,7 +47,7 @@ include("config/db.php");
 
     /* ===== Hero ===== */
     .hero {
-        background: linear-gradient(rgba(0,74,173,0.7), rgba(192,0,0,0.7)), url('mix.jpeg') center/cover no-repeat;
+        background: linear-gradient(rgba(0,74,173,0.7), rgba(192,0,0,0.7)), url('assets/images/mix.jpeg') center/cover no-repeat;
         color: white;
         text-align: center;
         padding: 120px 20px;
@@ -171,7 +171,7 @@ include("config/db.php");
 <!-- Services Section -->
 <section class="services">
     <div class="service">
-        <img src="fat.jpeg" alt="Engine Repair">
+        <img src="assets/images/fat.jpeg" alt="Engine Repair">
         <div class="service-content">
             <h3><b><i>Engine Repair</i></b></h3>
             <p>Full engine diagnostics and repairs by certified mechanics. Ensure your engine runs smoothly and efficiently.</p>
@@ -179,7 +179,7 @@ include("config/db.php");
     </div>
 
     <div class="service">
-        <img src="hit.jpeg" alt="Tire Replacement">
+        <img src="assets/images/hit.jpeg" alt="Tire Replacement">
         <div class="service-content">
             <h3><b><i>Tire Replacement</i></b></h3>
             <p>High-quality tire installation and balancing services. Stay safe on the road with perfectly fitted tires.</p>
@@ -187,7 +187,7 @@ include("config/db.php");
     </div>
 
     <div class="service">
-        <img src="sit.jpeg" alt="Oil & Fluids">
+        <img src="assets/images/sit.jpeg" alt="Oil & Fluids">
         <div class="service-content">
             <h3><b><i>Oil & Fluids</i></b></h3>
             <p>Regular oil changes and fluid top-ups for smooth vehicle performance and longevity.</p>
@@ -195,7 +195,7 @@ include("config/db.php");
     </div>
 
     <div class="service">
-        <img src="mix.jpeg" alt="Full Inspection">
+        <img src="assets/images/mix.jpeg" alt="Full Inspection">
         <div class="service-content">
             <h3><b><i>Full Inspection</i></b></h3>
             <p>Comprehensive vehicle check to ensure safety, reliability, and peace of mind for every journey.</p>

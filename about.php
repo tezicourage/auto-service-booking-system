@@ -76,7 +76,7 @@ nav a:hover::after{
 /* HERO SECTION */
 .hero{
     position:relative;
-    background:url("red.jpeg") center/cover no-repeat;
+    background:url("assets/images/red.jpeg") center/cover no-repeat;
     height:500px;
     display:flex;
     align-items:center;
@@ -218,7 +218,7 @@ nav a:hover::after{
 
 /* PROFESSIONAL BANNER */
 .professional{
-    background:url("red.jpeg") center/cover no-repeat;
+    background:url("assets/images/red.jpeg") center/cover no-repeat;
     height:300px;
     display:flex;
     align-items:center;
@@ -295,7 +295,7 @@ footer{
     <h2>NYCMOTORS</h2>
     <nav>
         <a href="index.php">Home</a>
-        <a href="sevices.php">Services</a>
+        <a href="services.php">Services</a>
         <a href="about.php">About</a>
         <a href="contact.php">Contact</a>
     </nav>
@@ -307,7 +307,7 @@ footer{
 
 <section class="about-section">
     <div class="about-img">
-        <img src="red.jpeg">
+        <img src="assets/images/red.jpeg">
     </div>
 
     <div class="about-text">

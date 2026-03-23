@@ -1,10 +1,10 @@
 <?php
 session_start();
-include("config/db.php");
+include("../config/db.php");
 
 // Ensure user is logged in
 if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'user'){
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit();
 }
 
@@ -20,14 +20,14 @@ if(isset($_POST['book_repair'])){
     if($car_model && $car_plate && $problem_desc){
 
         // ✅ Correct table name: bookings
-        $stmt = $conn->prepare("INSERT INTO booking(user_id, car_model, car_plate, problem_desc, status) VALUES (?, ?, ?, ?, ?)");
+        $stmt = $conn->prepare("INSERT INTO bookings(user_id, car_model, car_plate, problem_desc, status) VALUES (?, ?, ?, ?, ?)");
 
         $status = "Pending";
         $stmt->bind_param("issss", $user_id, $car_model, $car_plate, $problem_desc, $status);
 
         if($stmt->execute()){
             // ✅ Redirect after booking
-            header("Location: users.php?success=1");
+            header("Location: dashboard.php?success=1");
             exit();
         } else {
             $error = "Error booking repair: " . $conn->error;
@@ -128,7 +128,7 @@ a {
         <button type="submit" name="book_repair">Book Repair</button>
     </form>
 
-    <a href="users.php">← Back to Dashboard</a>
+    <a href="dashboard.php">← Back to Dashboard</a>
 </div>
 
 </body>

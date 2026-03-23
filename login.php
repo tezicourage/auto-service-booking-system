@@ -2,13 +2,11 @@
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 session_start();
-include("config/db.php"); // Your database connection
+include("config/db.php");
 
 $error = "";
 
-// Check if form submitted
 if(isset($_POST['login'])){
-
     $email = trim($_POST['email']);
     $password = trim($_POST['password']);
 
@@ -18,40 +16,36 @@ if(isset($_POST['login'])){
     $result = $stmt->get_result();
 
     if($result->num_rows > 0){
-
         $user = $result->fetch_assoc();
 
-        // For testing, plain text password
-        if($password == $user['password']){
+        if($password == $user['password']){ // Note: You should use password_verify() in production
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_name'] = $user['full_name'];
             $_SESSION['user_role'] = $user['role'];
 
-            // Redirect according to role
-if($user['role'] == 'admin'){
-    header("Location: admin.php");
-    exit();
-}
-elseif($user['role'] == 'mechanic'){
-    header("Location: mechanic.php");
-    exit();
-}
-elseif($user['role'] == 'user'){  
-    header("Location: users.php");
-    exit();
-}
-else{
-    header("Location: index.php");
-    exit();
-}
+            // ✅ Redirect correctly to the new folders
+            if($user['role'] == 'admin'){
+                header("Location: admin/dashboard.php");
+                exit();
+            }
+            elseif($user['role'] == 'mechanic'){
+                header("Location: mechanic/dashboard.php");
+                exit();
+            }
+            elseif($user['role'] == 'user'){  
+                header("Location: user/dashboard.php");
+                exit();
+            }
+            else{
+                header("Location: index.php");
+                exit();
+            }
         } else {
             $error = "Incorrect password!";
         }
-
     } else {
         $error = "Email not registered!";
     }
-
 }
 ?>
 
@@ -86,7 +80,7 @@ min-height:90vh;
 .login-left
 {flex:1;
 background:linear-gradient(rgba(0,74,173,0.8),rgba(192,0,0,0.8)),
- url('mix.jpeg');
+ url('assets/images/mix.jpeg');
  background-size:cover;
  background-position:center;
  color:white;

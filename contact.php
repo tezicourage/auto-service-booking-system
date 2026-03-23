@@ -57,7 +57,7 @@ background:#c00000;
 
 /* ===== Hero Section ===== */
 .contact-hero{
-background:linear-gradient(rgba(0,74,173,0.7),rgba(192,0,0,0.7)), url('images/mix.jpeg');
+background:linear-gradient(rgba(0,74,173,0.7),rgba(192,0,0,0.7)), url('assets/images/images/mix.jpeg');
 background-size:cover;
 background-position:center;
 color:white;

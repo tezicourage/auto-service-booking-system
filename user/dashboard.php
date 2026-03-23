@@ -1,7 +1,7 @@
 <?php
 session_start();
 if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'user'){
-    header(" login.php");
+    header("Location: ../login.php");
     exit();
 }
 ?>
@@ -32,7 +32,7 @@ a{text-decoration:none;color:#fff;}
 <h1>User Dashboard</h1>
 <div>
 <span>Welcome, <?php echo $_SESSION['user_name']; ?></span>
-<a href="index.php">Logout</a>
+<a href="../logout.php">Logout</a>
 </div>
 </div>
 
@@ -41,12 +41,12 @@ a{text-decoration:none;color:#fff;}
     <div class="card">
         <h3>Book a Repair</h3>
         <p>Schedule your car repair with trusted mechanics.</p>
-        <a href="booking.php" style="color:yellow;"><B><B>Go</B><B></a>
+        <a href="book_repair.php" style="color:yellow;"><b>Go</b></a>
     </div>
     <div class="card">
         <h3>My Bookings</h3>
         <p>Check the status of your repair bookings.</p>
-        <a href="my_bookings.php" style="color:yellow;">Go</a>
+        <a href="my_bookings.php" style="color:yellow;"><b>Go</b></a>
     </div>
 </div>
 </div>

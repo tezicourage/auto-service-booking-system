@@ -34,7 +34,7 @@ nav a{color:white;text-decoration:none;margin-left:30px;font-weight:500;position
 nav a::after{content:"";position:absolute;width:0%;height:2px;background:white;left:0;bottom:-6px;transition:0.3s;}
 nav a:hover::after{width:100%;}
 /* ===== HERO ===== */
-.hero{height:90vh;background:url("car.jpeg") center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:white;position:relative;}
+.hero{height:90vh;background:url("assets/images/car.jpeg") center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:white;position:relative;}
 .hero::before{content:"";position:absolute;width:100%;height:100%;background:rgba(0,0,0,0.65);}
 .hero-content{position:relative;max-width:700px;animation:fadeDown 1.5s ease;}
 .hero h1{font-size:50px;margin-bottom:20px;}
@@ -79,7 +79,7 @@ footer{background:#c0392b;color:white;text-align:center;padding:30px;}
 <nav>
 <a href="index.php">Home</a>
 <a href="about.php">About</a>
-<a href="sevices.php">Services</a>
+<a href="services.php">Services</a>
 <a href="contact.php">Contact</a>
 <a href="login.php">Login</a>
 <a href="inventory.php">Inventory</a>
@@ -95,7 +95,7 @@ footer{background:#c0392b;color:white;text-align:center;padding:30px;}
 </section>
 
 <section class="about">
-<img src="mix.jpeg">
+<img src="assets/images/mix.jpeg">
 <div class="about-text">
 <h2>About NCYMOTOR</h2>
 <p>
@@ -109,17 +109,17 @@ receive mechanic diagnosis reports, and purchase genuine spare parts online.
 <h2>Our Services</h2>
 <div class="service-container">
 <div class="service-box">
-<img src="view.png">
+<img src="assets/images/view.png">
 <h3>Online Booking</h3>
 <p>Book repair services anytime, anywhere.</p>
 </div>
 <div class="service-box">
-<img src="fat.jpeg">
+<img src="assets/images/fat.jpeg">
 <h3>Diagnosis</h3>
 <p>Professional car problem detection.</p>
 </div>
 <div class="service-box">
-<img src="hit.jpeg">
+<img src="assets/images/hit.jpeg">
 <h3>Spare Parts</h3>
 <p>Quality spare parts sales.</p>
 </div>

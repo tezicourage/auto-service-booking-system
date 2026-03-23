@@ -1,10 +1,10 @@
 <?php
 session_start();
-include("config/db.php");
+include("../config/db.php");
 
 // Only mechanic allowed
 if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'mechanic'){
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit();
 }
 
@@ -17,7 +17,7 @@ if(isset($_POST['update_status'])){
     $status = $_POST['status'];
 
     // Update booking status
-    $stmt = $conn->prepare("UPDATE booking SET status=? WHERE id=? AND mechanic_id=?");
+    $stmt = $conn->prepare("UPDATE bookings SET status=? WHERE id=? AND mechanic_id=?");
 
     if(!$stmt){
         die("SQL Error: " . $conn->error);
@@ -33,14 +33,14 @@ if(isset($_POST['update_status'])){
         $stmt2->execute();
     }
 
-    header("Location: mechanic.php");
+    header("Location: dashboard.php");
     exit();
 }
 
 // ================= FETCH BOOKINGS =================
 $stmt = $conn->prepare("
     SELECT b.*, u.full_name AS user_name 
-    FROM booking b
+    FROM bookings b
     JOIN users u ON b.user_id = u.id
     WHERE b.mechanic_id = ?
     ORDER BY b.created_at DESC
@@ -167,7 +167,7 @@ button:hover {
 
 <div class="navbar">
     <h2>Mechanic Dashboard</h2>
-    <a href="logout.php">Logout</a>
+    <a href="../logout.php">Logout</a>
 </div>
 
 <div class="container">

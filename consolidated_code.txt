@@ -1,0 +1,2966 @@
+--- START OF FILE: .\about.php ---
+
+
+<?php
+include("config/db.php");
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>About Us - WhiteGarage</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#f4f6f9;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* Smooth scroll */
+html{
+    scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(90deg,#c0392b,#e74c3c);
+    color:white;
+    padding:18px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+header h2{
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:30px;
+    font-weight:500;
+    position:relative;
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:white;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:100%;
+}
+
+/* HERO SECTION */
+.hero{
+    position:relative;
+    background:url("assets/images/red.jpeg") center/cover no-repeat;
+    height:500px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+}
+
+.hero h1{
+    position:relative;
+    font-size:48px;
+    animation:fadeDown 1.5s ease;
+}
+
+/* ABOUT SECTION */
+.about-section{
+    padding:100px 80px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:60px;
+    background:white;
+}
+
+.about-img{
+    flex:1;
+    animation:slideLeft 1.5s ease;
+}
+
+.about-img img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.about-text{
+    flex:1;
+    animation:slideRight 1.5s ease;
+}
+
+.about-text h2{
+    font-size:34px;
+    color:#c0392b;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    margin-bottom:18px;
+    line-height:1.7;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    gap:25px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.stat-box{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    flex:1;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.stat-box:hover{
+    transform:translateY(-10px);
+    background:#c0392b;
+    color:white;
+}
+
+.stat-box h3{
+    font-size:32px;
+    margin-bottom:5px;
+}
+
+/* SERVICES */
+.services{
+    padding:100px 80px;
+    text-align:center;
+    background:#f9f9f9;
+}
+
+.services h2{
+    font-size:34px;
+    color:#c0392b;
+    margin-bottom:60px;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.service-box{
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.service-box::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:5px;
+    background:#c0392b;
+    top:0;
+    left:0;
+}
+
+.service-box:hover{
+    transform:translateY(-12px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.service-box h3{
+    margin-bottom:12px;
+    color:#c0392b;
+}
+
+/* PROFESSIONAL BANNER */
+.professional{
+    background:url("assets/images/red.jpeg") center/cover no-repeat;
+    height:300px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.professional::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+}
+
+.professional h2{
+    position:relative;
+    font-size:36px;
+    animation:fadeUp 1.5s ease;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideLeft{
+    from{opacity:0; transform:translateX(-80px);}
+    to{opacity:1; transform:translateX(0);}
+}
+
+@keyframes slideRight{
+    from{opacity:0; transform:translateX(80px);}
+    to{opacity:1; transform:translateX(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .about-section{
+        flex-direction:column;
+        padding:60px 30px;
+    }
+    .services{
+        padding:60px 30px;
+    }
+    .hero h1{
+        font-size:32px;
+        padding:0 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>NYCMOTORS</h2>
+    <nav>
+        <a href="index.php">Home</a>
+        <a href="services.php">Services</a>
+        <a href="about.php">About</a>
+        <a href="contact.php">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>We Are Qualified & Professional</h1>
+</section>
+
+<section class="about-section">
+    <div class="about-img">
+        <img src="assets/images/red.jpeg">
+    </div>
+
+    <div class="about-text">
+        <h2>Who We Are</h2>
+        <p>NYCMOTORS has over 25 years of experience in auto repair and maintenance.</p>
+        <p>We also train young mechanics with modern automotive technology.</p>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>25+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Cars Repaired</p>
+            </div>
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>Mechanics Trained</p>
+            </div>
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>spare parts for sale</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+    <h2>Auto Repair Services</h2>
+
+    <div class="service-grid">
+        <div class="service-box">
+            <h3>Engine Diagnostics</h3>
+            <p>Advanced engine scanning tools.</p>
+        </div>
+        <div class="service-box">
+            <h3>Brake Repair</h3>
+            <p>Professional brake inspection.</p>
+        </div>
+        <div class="service-box">
+            <h3>Suspension Service</h3>
+            <p>Complete suspension maintenance.</p>
+        </div>
+        <div class="service-box">
+            <h3>Tyre Replacement</h3>
+            <p>Wheel alignment & balancing.</p>
+        </div>
+        <div class="service-box">
+            <h3>Battery Service</h3>
+            <p>Battery testing and installation.</p>
+        </div>
+        <div class="service-box">
+            <h3>Mechanic Training</h3>
+            <p>Hands-on automotive training.</p>
+        </div>
+    </div>
+</section>
+
+<section class="professional">
+    <h2>Qualified & Experienced Auto Professionals</h2>
+</section>
+
+<footer>
+    © 2026 NYCMOTORS | All Rights Reserved
+</footer>
+
+</body>
+</html>
+
+--- END OF FILE: .\about.php ---
+
+================================================================================
+
+--- START OF FILE: .\consolidated_code.txt ---
+
+
+
+--- END OF FILE: .\consolidated_code.txt ---
+
+================================================================================
+
+--- START OF FILE: .\contact.php ---
+
+
+<?php
+include("config/db.php");
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Car Repair</title>
+
+<style>
+
+/* ===== General ===== */
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f4f6f9;
+color:#333;
+}
+
+h2{
+color:#c00000;
+}
+
+a{
+text-decoration:none;
+}
+
+/* ===== Header ===== */
+header{
+background:#004aad;
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+font-weight:bold;
+padding:6px 10px;
+border-radius:5px;
+transition:0.3s;
+}
+
+nav a:hover{
+background:#c00000;
+}
+
+/* ===== Hero Section ===== */
+.contact-hero{
+background:linear-gradient(rgba(0,74,173,0.7),rgba(192,0,0,0.7)), url('assets/images/images/mix.jpeg');
+background-size:cover;
+background-position:center;
+color:white;
+text-align:center;
+padding:120px 20px;
+}
+
+.contact-hero h1{
+font-size:45px;
+margin-bottom:10px;
+}
+
+.contact-hero p{
+font-size:18px;
+}
+
+/* ===== Contact Section ===== */
+
+.contact-container{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+}
+
+/* ===== Contact Form ===== */
+
+.contact-form{
+flex:1;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.contact-form h2{
+margin-bottom:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:16px;
+}
+
+.contact-form button{
+background:#004aad;
+color:white;
+border:none;
+padding:12px 25px;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.contact-form button:hover{
+background:#c00000;
+}
+
+/* ===== Contact Info ===== */
+
+.contact-info{
+flex:1;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.contact-info h2{
+margin-bottom:20px;
+}
+
+.info-box{
+margin-bottom:20px;
+}
+
+.info-box strong{
+color:#004aad;
+}
+
+/* ===== WhatsApp Button ===== */
+
+.whatsapp-btn{
+display:inline-block;
+margin-top:20px;
+background:#25D366;
+color:white;
+padding:12px 25px;
+border-radius:5px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.whatsapp-btn:hover{
+background:#128C7E;
+}
+
+/* ===== Map ===== */
+
+.map{
+width:100%;
+height:400px;
+margin-top:40px;
+}
+
+.map iframe{
+width:100%;
+height:100%;
+border:none;
+}
+
+/* ===== Footer ===== */
+
+footer{
+background:#004aad;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+/* ===== Responsive ===== */
+
+@media(max-width:768px){
+
+.contact-container{
+flex-direction:column;
+}
+
+.contact-hero h1{
+font-size:35px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h2>NCYMOTORS</h2>
+
+<nav>
+<a href="index.php">Home</a>
+<a href="services.php">Services</a>
+<a href="contact.php">Contact</a>
+<a href="booking.php">Book</a>
+</nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="contact-hero">
+
+<h1>Contact Us</h1>
+<p>Need help with your vehicle? Our team is ready to assist you.</p>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="contact-container">
+
+<!-- FORM -->
+
+<div class="contact-form">
+
+<h2>Send Us a Message</h2>
+
+<form id="contactForm">
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<textarea rows="6" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+
+<!-- CONTACT INFO -->
+
+<div class="contact-info">
+
+<h2>Our Information</h2>
+
+<div class="info-box">
+<strong>📍 Location:</strong>
+<p>Bamenda, Cameroon</p>
+</div>
+
+<div class="info-box">
+<strong>📞 Phone:</strong>
+<p>+237 652352417</p>
+</div>
+
+<div class="info-box">
+<strong>📧 Email:</strong>
+<p>ncymoto@gmail.com</p>
+</div>
+
+<div class="info-box">
+<strong>⏰ Working Hours:</strong>
+<p>Mon - Sat : 8:00 AM - 6:00 PM</p>
+</div>
+
+<a href="https://wa.me/237123456789" target="_blank" class="whatsapp-btn">
+Chat With Us on WhatsApp
+</a>
+
+</div>
+
+</section>
+
+
+<!-- MAP -->
+
+<section class="map">
+
+<iframe src="https://maps.google.com/maps?q=bamenda&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 NCYMOTORS</p>
+
+</footer>
+
+
+<script>
+
+/* Simple contact form feedback */
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+alert("Thank you! Your message has been sent.");
+
+});
+
+</script>
+
+</body>
+</html>
+
+--- END OF FILE: .\contact.php ---
+
+================================================================================
+
+--- START OF FILE: .\index.php ---
+
+<?php
+// ===== Database Connection =====
+$host = "localhost";
+$user = "root";
+$password = "";
+$database = "garage";
+
+$conn = new mysqli($host, $user, $password, $database);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+// Connection successful
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCYMOTOR Car Repair Management System</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins', sans-serif;background:#f4f6f9;color:#333;overflow-x:hidden;}
+html{scroll-behavior:smooth;}
+/* ===== HEADER ===== */
+header{background:linear-gradient(90deg,#c0392b,#e74c3c);padding:18px 60px;display:flex;justify-content:space-between;align-items:center;color:white;position:sticky;top:0;z-index:1000;}
+header h2{font-weight:700;letter-spacing:1px;}
+nav a{color:white;text-decoration:none;margin-left:30px;font-weight:500;position:relative;}
+nav a::after{content:"";position:absolute;width:0%;height:2px;background:white;left:0;bottom:-6px;transition:0.3s;}
+nav a:hover::after{width:100%;}
+/* ===== HERO ===== */
+.hero{height:90vh;background:url("assets/images/car.jpeg") center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:white;position:relative;}
+.hero::before{content:"";position:absolute;width:100%;height:100%;background:rgba(0,0,0,0.65);}
+.hero-content{position:relative;max-width:700px;animation:fadeDown 1.5s ease;}
+.hero h1{font-size:50px;margin-bottom:20px;}
+.hero p{font-size:20px;margin-bottom:30px;}
+.hero button{padding:15px 40px;background:#fff;color:#c0392b;border:none;border-radius:40px;font-size:16px;font-weight:600;cursor:pointer;transition:0.4s;}
+.hero button:hover{background:#c0392b;color:white;transform:scale(1.05);}
+/* ===== ABOUT ===== */
+.about{padding:100px 80px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:60px;background:white;}
+.about img{width:400px;max-width:100%;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,0.15);animation:slideLeft 1.2s ease;}
+.about-text{max-width:600px;animation:slideRight 1.2s ease;}
+.about-text h2{font-size:34px;color:#c0392b;margin-bottom:20px;}
+.about-text p{line-height:1.7;}
+/* ===== SERVICES ===== */
+.services{padding:100px 60px;text-align:center;background:#f9f9f9;}
+.services h2{font-size:36px;color:#c0392b;margin-bottom:60px;}
+.service-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;}
+.service-box{background:white;border-radius:20px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,0.08);transition:0.4s;}
+.service-box:hover{transform:translateY(-12px);box-shadow:0 20px 45px rgba(0,0,0,0.15);}
+.service-box img{width:100%;height:200px;object-fit:cover;border-radius:15px;margin-bottom:15px;}
+/* ===== WHY CHOOSE ===== */
+.choose{background:linear-gradient(135deg,#00090f,#1a1a1a);color:white;padding:100px 60px;text-align:center;}
+.choose h2{font-size:36px;margin-bottom:60px;}
+.choose-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;}
+.choose-box{padding:30px;border-radius:20px;background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);transition:0.4s;}
+.choose-box:hover{transform:translateY(-10px);background:#c0392b;}
+/* ===== FOOTER ===== */
+footer{background:#c0392b;color:white;text-align:center;padding:30px;}
+/* ===== ANIMATIONS ===== */
+@keyframes fadeDown{from{opacity:0; transform:translateY(-40px);}to{opacity:1; transform:translateY(0);}}
+@keyframes slideLeft{from{opacity:0; transform:translateX(-60px);}to{opacity:1; transform:translateX(0);}}
+@keyframes slideRight{from{opacity:0; transform:translateX(60px);}to{opacity:1; transform:translateX(0);}}
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px){header{padding:15px 30px;}.about{padding:80px 40px;}}
+@media(max-width:768px){header{flex-direction:column;}nav{margin-top:10px;}nav a{margin:10px;}.hero h1{font-size:32px;}.about{flex-direction:column;text-align:center;}.services{padding:70px 30px;}.choose{padding:70px 30px;}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>NCYMOTOR</h2>
+<nav>
+<a href="index.php">Home</a>
+<a href="about.php">About</a>
+<a href="services.php">Services</a>
+<a href="contact.php">Contact</a>
+<a href="login.php">Login</a>
+<a href="inventory.php">Inventory</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Welcome to NCYMOTOR</h1>
+<p>Professional Car Repair Management System</p>
+<button>Book Repair Service</button>
+</div>
+</section>
+
+<section class="about">
+<img src="assets/images/mix.jpeg">
+<div class="about-text">
+<h2>About NCYMOTOR</h2>
+<p>
+NCYMOTOR is an advanced online car repair management platform that allows customers to book repair services,
+receive mechanic diagnosis reports, and purchase genuine spare parts online.
+</p>
+</div>
+</section>
+
+<section class="services">
+<h2>Our Services</h2>
+<div class="service-container">
+<div class="service-box">
+<img src="assets/images/view.png">
+<h3>Online Booking</h3>
+<p>Book repair services anytime, anywhere.</p>
+</div>
+<div class="service-box">
+<img src="assets/images/fat.jpeg">
+<h3>Diagnosis</h3>
+<p>Professional car problem detection.</p>
+</div>
+<div class="service-box">
+<img src="assets/images/hit.jpeg">
+<h3>Spare Parts</h3>
+<p>Quality spare parts sales.</p>
+</div>
+</div>
+</section>
+
+<section class="choose">
+<h2>Why Choose NCYMOTOR?</h2>
+<div class="choose-container">
+<div class="choose-box">
+<h3>✔ Fast Service</h3>
+<p>Quick repair booking and processing.</p>
+</div>
+<div class="choose-box">
+<h3>✔ Expert Mechanics</h3>
+<p>Highly trained professionals.</p>
+</div>
+<div class="choose-box">
+<h3>✔ Quality Parts</h3>
+<p>Only genuine spare parts.</p>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 NCYMOTOR Management System
+</footer>
+
+</body>
+</html>
+
+--- END OF FILE: .\index.php ---
+
+================================================================================
+
+--- START OF FILE: .\inventory.php ---
+
+<?php
+include("config/db.php");
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Car Spare Parts Inventory</title>
+
+<style>
+body{
+font-family: 'Segoe UI', sans-serif;
+margin:0;
+background:url("assets/images/what.jpeg");
+background-size:cover;
+background-position:center;
+}
+
+/* OVERLAY */
+.overlay{
+background:linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.6));
+min-height:100vh;
+padding:30px;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+margin-bottom:30px;
+}
+
+.navbar h2{
+margin:0;
+font-size:26px;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.navbar a:hover{
+color:#ff4d4d;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+color:white;
+font-size:45px;
+margin-bottom:20px;
+}
+
+/* SEARCH */
+.search-container{
+text-align:center;
+margin-bottom:30px;
+}
+
+.search-container input{
+width:320px;
+padding:12px;
+border-radius:25px;
+border:none;
+outline:none;
+font-size:16px;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* GRID */
+.parts-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+}
+
+/* CARD */
+.part-card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+transition:0.4s;
+position:relative;
+}
+
+.part-card:hover{
+transform:translateY(-10px) scale(1.02);
+}
+
+/* IMAGE */
+.part-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+/* TEXT */
+.part-card h3{
+margin:10px;
+color:#004aad;
+font-size:20px;
+}
+
+.part-card p{
+color:#555;
+padding:0 10px;
+font-size:14px;
+}
+
+/* STOCK BADGE */
+.stock{
+position:absolute;
+top:10px;
+left:10px;
+background:#28a745;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+font-size:12px;
+}
+
+.stock.low{
+background:orange;
+}
+
+/* BUTTON */
+button{
+background:linear-gradient(to right,#c00000,#004aad);
+color:white;
+border:none;
+padding:10px 15px;
+margin:12px;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<!-- NAVBAR -->
+<div class="navbar">
+<h2>NCYMOTORS</h2>
+
+<div>
+<a href="index.php">Home</a>
+<a href="services.php">Services</a>
+<a href="inventory.php">Inventory</a>
+<a href="contact.php">Contact</a>
+</div>
+</div>
+
+<h1 class="title">Spare Parts Inventory</h1>
+
+<!-- SEARCH -->
+<div class="search-container">
+<input type="text" id="searchBar" placeholder="Search spare parts...">
+</div>
+
+<div class="parts-grid" id="partsGrid">
+
+<!-- PARTS -->
+
+<div class="part-card">
+<img src="assets/images/da.jpeg">
+<span class="stock">In Stock</span>
+<h3>Engine</h3>
+<p>High quality car engine</p>
+<button onclick="requestPart('Engine')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/mir.jpeg">
+<span class="stock">In Stock</span>
+<h3>Head Lamp</h3>
+<p>Durable car head lamp</p>
+<button onclick="requestPart('Head Lamp')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/net.jpeg">
+<span class="stock">In Stock</span>
+<h3>Engine Plug</h3>
+<p>Strong engine plug</p>
+<button onclick="requestPart('Engine Plug')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/nit.jpeg">
+<span class="stock">In Stock</span>
+<h3>Crank Shaft</h3>
+<p>Strong crank shaft</p>
+<button onclick="requestPart('Crank Shaft')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/pat.jpeg">
+<span class="stock low">Low Stock</span>
+<h3>Brake Pad</h3>
+<p>High performance brake pad</p>
+<button onclick="requestPart('Brake Pad')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/sa.jpeg">
+<span class="stock">In Stock</span>
+<h3>Car Battery</h3>
+<p>Strong car battery</p>
+<button onclick="requestPart('Car Battery')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/door.jpeg">
+<span class="stock">In Stock</span>
+<h3>Car Door</h3>
+<p>Strong car doors</p>
+<button onclick="requestPart('Car Door')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/shell.jpeg">
+<span class="stock">In Stock</span>
+<h3>Engine Oil</h3>
+<p>High quality oil</p>
+<button onclick="requestPart('Engine Oil')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/15.jpeg">
+<span class="stock">In Stock</span>
+<h3>Wheel End</h3>
+<p>Durable wheel component</p>
+<button onclick="requestPart('Wheel End')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/wha.jpeg">
+<span class="stock">In Stock</span>
+<h3>Shock Absorber</h3>
+<p>Strong suspension system</p>
+<button onclick="requestPart('Shock Absorber')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/window.jpeg">
+<span class="stock">In Stock</span>
+<h3>Window Glass</h3>
+<p>Clear durable glass</p>
+<button onclick="requestPart('Window Glass')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/13.jpeg">
+<span class="stock">In Stock</span>
+<h3>Windshield</h3>
+<p>High quality windshield</p>
+<button onclick="requestPart('Windshield')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/widh.jpeg">
+<span class="stock">In Stock</span>
+<h3>Car Tires</h3>
+<p>Strong durable tires</p>
+<button onclick="requestPart('Car Tires')">Request</button>
+</div>
+
+<!-- NEW PARTS -->
+
+<div class="part-card">
+<img src="assets/images/streering.jpeg">
+<span class="stock">In Stock</span>
+<h3>Steering Wheel</h3>
+<p>Smooth and durable steering</p>
+<button onclick="requestPart('Steering Wheel')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/car lamp.jpeg">
+<span class="stock">In Stock</span>
+<h3>Car Lamp</h3>
+<p>Bright lighting system</p>
+<button onclick="requestPart('Car Lamp')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/ex.jpeg">
+<span class="stock">In Stock</span>
+<h3>Car Horn</h3>
+<p>Loud and clear horn</p>
+<button onclick="requestPart('Car Horn')">Request</button>
+</div>
+
+<div class="part-card">
+<img src="assets/images/horn.jpeg">
+<span class="stock low">Low Stock</span>
+<h3>Exhaust Pipe</h3>
+<p>Heat resistant exhaust</p>
+<button onclick="requestPart('Exhaust Pipe')">Request</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+// SEARCH
+document.getElementById("searchBar").addEventListener("keyup", function(){
+let filter = this.value.toLowerCase();
+let cards = document.querySelectorAll(".part-card");
+
+cards.forEach(card => {
+let text = card.innerText.toLowerCase();
+card.style.display = text.includes(filter) ? "" : "none";
+});
+});
+
+// REQUEST
+function requestPart(part){
+alert(part + " request sent. Our mechanic will confirm availability.");
+}
+
+</script>
+
+</body>
+</html>
+
+--- END OF FILE: .\inventory.php ---
+
+================================================================================
+
+--- START OF FILE: .\login.php ---
+
+<?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+session_start();
+include("config/db.php");
+
+$error = "";
+
+if(isset($_POST['login'])){
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+
+    $stmt = $conn->prepare("SELECT id, full_name, password, role FROM users WHERE email=?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if($result->num_rows > 0){
+        $user = $result->fetch_assoc();
+
+        if($password == $user['password']){ // Note: You should use password_verify() in production
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_name'] = $user['full_name'];
+            $_SESSION['user_role'] = $user['role'];
+
+            // ✅ Redirect correctly to the new folders
+            if($user['role'] == 'admin'){
+                header("Location: admin/dashboard.php");
+                exit();
+            }
+            elseif($user['role'] == 'mechanic'){
+                header("Location: mechanic/dashboard.php");
+                exit();
+            }
+            elseif($user['role'] == 'user'){  
+                header("Location: user/dashboard.php");
+                exit();
+            }
+            else{
+                header("Location: index.php");
+                exit();
+            }
+        } else {
+            $error = "Incorrect password!";
+        }
+    } else {
+        $error = "Email not registered!";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Car Repair System</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;}
+header
+{background:black;color:white;
+padding:15px 30px;display:flex;
+justify-content:space-between;
+align-items:center;
+}
+nav a
+{color:white;
+margin-left:20px;font-weight
+:bold;text-decoration:none;
+}
+nav a:hover{color:#ffdddd;}
+.login-container
+{
+    display:flex;
+min-height:90vh;
+}
+.login-left
+{flex:1;
+background:linear-gradient(rgba(0,74,173,0.8),rgba(192,0,0,0.8)),
+ url('assets/images/mix.jpeg');
+ background-size:cover;
+ background-position:center;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:40px;
+}
+.login-left h1
+{
+    font-size:40px;
+    margin-bottom:20px;
+}
+.login-left p
+{
+    font-size:18px;
+max-width:400px;
+}
+.login-right{flex:1;
+display:flex;
+justify-content:center;
+align-items:center
+;background:white;
+}
+.login-box
+{
+    width:350px;}
+.login-box h2
+{
+    color:#c00000;
+margin-bottom:20px;
+text-align:center;
+}
+.login-box input
+{
+    width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:16px;
+}
+.login-box button
+{width:100%;
+padding:12px;
+background:#004aad;
+border:none;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+transition:0.3s;
+}
+.login-box button:hover
+{
+    background:#c00000;
+}
+.error
+{color:red;
+text-align:center;
+margin-bottom:10px;}
+.register-link
+{text-align:center;
+margin-top:15px;}
+.register-link a{color:#004aad;font-weight:bold;}
+footer{background:black;
+color:white;
+text-align:center;
+padding:15px;}
+@media(max-width:900px){.login-container{flex-direction:column;}.login-left{padding:60px 20px;}}
+</style>
+</head>
+<body>
+
+<header>
+<h2>NCYMOTORS</h2>
+<nav>
+<a href="index.php">Home</a>
+<a href="services.php">Services</a>
+<a href="contact.php">Contact</a>
+</nav>
+</header>
+
+<section class="login-container">
+<div class="login-left">
+<h1>Welcome Back</h1>
+<p>Login to manage your bookings, schedule car repairs, and connect with professional mechanics easily.</p>
+</div>
+
+<div class="login-right">
+<div class="login-box">
+<h2>User Login</h2>
+
+<?php if($error != ""){ ?>
+<p class="error"><?php echo $error; ?></p>
+<?php } ?>
+
+<form method="POST">
+<input type="email" name="email" placeholder="Email Address" required>
+<input type="password" name="password" placeholder="Password" required>
+<button type="submit" name="login">Login</button>
+</form>
+
+<div class="register-link">
+<p>Don't have an account?</p>
+<a href="registration.php">Create Account</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 NCYMOTORS</p>
+</footer>
+
+</body>
+</html>
+
+--- END OF FILE: .\login.php ---
+
+================================================================================
+
+--- START OF FILE: .\logout.php ---
+
+<?php
+session_start();
+session_unset();
+session_destroy();
+header("Location: login.php");
+exit();
+?>
+
+--- END OF FILE: .\logout.php ---
+
+================================================================================
+
+--- START OF FILE: .\register.php ---
+
+<?php
+include("config/db.php");
+
+$error = "";
+$success = "";
+
+if(isset($_POST['register'])){
+    $full_name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $phone = trim($_POST['phone']);
+    $password = trim($_POST['password']);  // plain text password
+
+    // Check if email already exists
+    $check = $conn->prepare("SELECT id FROM users WHERE email=?");
+    $check->bind_param("s", $email);
+    $check->execute();
+    $result = $check->get_result();
+
+    if($result->num_rows > 0){
+        $error = "Email already registered!";
+    } else {
+        $stmt = $conn->prepare("INSERT INTO users(full_name,email,phone,password,role,created_at) VALUES(?,?,?,?,?,NOW())");
+        $role = 'user';
+        $stmt->bind_param("sssss", $full_name, $email, $phone, $password, $role);
+        if($stmt->execute()){
+            $success = "Registration successful! You can now login.";
+        } else {
+            $error = "Error: " . $conn->error;
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCYMOTORS - Register</title>
+<style>
+/* ===== GENERAL ===== */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#004aad;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a{
+    color:white;
+    margin-left:20px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+nav a:hover{
+    color:#ffdede;
+}
+
+/* ===== REGISTER SECTION ===== */
+.register-container{
+    display:flex;
+    min-height:90vh;
+}
+
+/* LEFT SIDE */
+.register-left{
+    flex:1;
+    background:linear-gradient(rgba(0,74,173,0.8),rgba(192,0,0,0.8)), url('assets/images/mix.jpeg');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.register-left h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.register-left p{
+    font-size:18px;
+    max-width:400px;
+}
+
+/* RIGHT SIDE */
+.register-right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:white;
+}
+
+/* FORM BOX */
+.register-box{
+    width:380px;
+}
+
+.register-box h2{
+    color:#c00000;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.register-box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+.register-box button{
+    width:100%;
+    padding:12px;
+    background:#004aad;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.register-box button:hover{
+    background:#c00000;
+}
+
+/* ERROR/SUCCESS MESSAGES */
+.error{
+    color:red;
+    text-align:center;
+    margin-bottom:10px;
+}
+.success{
+    color:green;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+/* LOGIN LINK */
+.login-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.login-link a{
+    color:#004aad;
+    font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+    background:#004aad;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .register-container{
+        flex-direction:column;
+    }
+
+    .register-left{
+        padding:60px 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>NCYMOTORS</h2>
+    <nav>
+        <a href="index.php">Home</a>
+        <a href="services.php">Services</a>
+        <a href="contact.php">Contact</a>
+    </nav>
+</header>
+
+<!-- REGISTER SECTION -->
+<section class="register-container">
+
+    <!-- LEFT SIDE -->
+    <div class="register-left">
+        <h1>Create Account</h1>
+        <p>
+            Join our platform to book car repairs easily,
+            connect with professional mechanics,
+            and manage your vehicle services online.
+        </p>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="register-right">
+        <div class="register-box">
+            <h2>User Registration</h2>
+
+            <?php if($error) echo "<p class='error'>$error</p>"; ?>
+            <?php if($success) echo "<p class='success'>$success</p>"; ?>
+
+            <form method="POST">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                <button type="submit" name="register">Create Account</button>
+            </form>
+
+            <div class="login-link">
+                <p>Already have an account?</p>
+                <a href="login.php">Login Here</a>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 NCYMOTORS</p>
+</footer>
+
+<script>
+document.querySelector("form").addEventListener("submit", function(e){
+    let pass = document.querySelector("input[name='password']").value;
+    let confirm = document.querySelector("input[name='confirm_password']").value;
+    if(pass !== confirm){
+        alert("Passwords do not match!");
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>
+
+--- END OF FILE: .\register.php ---
+
+================================================================================
+
+--- START OF FILE: .\services.php ---
+
+<?php
+include("config/db.php");
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services - Car Repair</title>
+<style>
+    /* ===== General ===== */
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #bfdbee;
+        color: #333;
+    }
+
+    a {text-decoration: none;}
+    h2 {color: #c00;} /* Main red color for headings */
+
+    /* ===== Header ===== */
+    header {
+        background: #cf2929; /* Blue header */
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    header h1 {margin: 0; font-size: 24px;}
+    nav a {
+        color: white;
+        margin-left: 20px;
+        font-weight: bold;
+        padding: 5px 10px;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+    nav a:hover, nav a.active {
+        background: #c00; /* Red hover */
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+        background: linear-gradient(rgba(0,74,173,0.7), rgba(192,0,0,0.7)), url('assets/images/mix.jpeg') center/cover no-repeat;
+        color: white;
+        text-align: center;
+        padding: 120px 20px;
+    }
+    .hero h2 {font-size: 48px; margin-bottom: 20px;}
+    .hero p {font-size: 20px; margin-bottom: 30px;}
+    .hero a {
+        background: #c00;
+        color: white;
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+    .hero a:hover {background: #a00000;}
+
+    /* ===== Services Section ===== */
+    .services {padding: 60px 20px; max-width: 1200px; margin: auto;}
+    .service {
+        
+        display: flex;
+        background-color: #b0d1e7;
+        align-items: center;
+        margin-bottom: 60px;
+        flex-wrap: wrap;
+    }
+    .service:nth-child(even) {flex-direction: row-reverse;}
+    .service img {
+        width: 500px;
+        max-width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .service-content {
+        flex: 1;
+        padding: 20px;
+    }
+    .service-content h3 {font-size: 28px; margin-bottom: 15px; color: #004aad;} /* Blue for service title */
+    .service-content p {font-size: 18px; line-height: 1.6;}
+
+    /* ===== How it Works ===== */
+    .how-it-works {
+        background: #19191a;
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+    }
+    .how-it-works ol {
+        max-width: 700px;
+        margin: auto;
+        text-align: left;
+        font-size: 18px;
+    }
+    .how-it-works li {margin-bottom: 15px;}
+
+    /* ===== Inventory ===== */
+    .inventory {
+        padding: 60px 20px;
+        max-width: 800px;
+        margin: auto;
+        text-align: center;
+        font-size: 18px;
+        color: #b9cab7;
+    
+    }
+
+    /* ===== WhatsApp Button ===== */
+    .contact-cta {
+        padding: 60px 20px;
+        text-align: center;
+        background: #1a1919;
+        color: white;
+    }
+    .contact-cta a.whatsapp-btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 15px 35px;
+        background: #128C7E;
+        color: white;
+        font-weight: bold;
+        border-radius: 5px;
+        font-size: 20px;
+        transition: background 0.3s;
+    }
+    .contact-cta a.whatsapp-btn:hover {background: #075E54;}
+
+    /* ===== Footer ===== */
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: #c41c1c;
+        color: white;
+    }
+
+    /* ===== Responsive ===== */
+    @media(max-width:768px) {
+        .service {flex-direction: column !important;}
+        .service img {margin-bottom: 20px;}
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>NCYMOTORS</h1>
+    <nav>
+        <a href="index.php ">Home</a>
+        <a href="sevices.php" class="active">Services</a>
+        <a href="booking.php">Book Now</a>
+        <a href="contact.php">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h2>Top Quality Car Services</h2>
+    <p>Your car deserves the best care. Book with trusted mechanics today!</p>
+    <a href="booking.html">Book a Service</a>
+</section>
+
+<!-- Services Section -->
+<section class="services">
+    <div class="service">
+        <img src="assets/images/fat.jpeg" alt="Engine Repair">
+        <div class="service-content">
+            <h3><b><i>Engine Repair</i></b></h3>
+            <p>Full engine diagnostics and repairs by certified mechanics. Ensure your engine runs smoothly and efficiently.</p>
+        </div>
+    </div>
+
+    <div class="service">
+        <img src="assets/images/hit.jpeg" alt="Tire Replacement">
+        <div class="service-content">
+            <h3><b><i>Tire Replacement</i></b></h3>
+            <p>High-quality tire installation and balancing services. Stay safe on the road with perfectly fitted tires.</p>
+        </div>
+    </div>
+
+    <div class="service">
+        <img src="assets/images/sit.jpeg" alt="Oil & Fluids">
+        <div class="service-content">
+            <h3><b><i>Oil & Fluids</i></b></h3>
+            <p>Regular oil changes and fluid top-ups for smooth vehicle performance and longevity.</p>
+        </div>
+    </div>
+
+    <div class="service">
+        <img src="assets/images/mix.jpeg" alt="Full Inspection">
+        <div class="service-content">
+            <h3><b><i>Full Inspection</i></b></h3>
+            <p>Comprehensive vehicle check to ensure safety, reliability, and peace of mind for every journey.</p>
+        </div>
+    </div>
+</section>
+
+<!-- How it Works -->
+<section class="how-it-works">
+    <h2><b><i>How Our Website Works</i></b></h2>
+    <ol>
+        <li>Register or login as a user.</li>
+        <li>Select your car and service type.</li>
+        <li>Choose a mechanic and booking time.</li>
+        <li>Receive confirmation via WhatsApp and email.</li>
+    </ol>
+</section>
+
+<!-- Inventory Section -->
+<section class="inventory">
+    <h2><b><i>Inventory</i></b></h2>
+    <p>We keep spare parts, tires, and fluids in stock to serve you faster. No long waits for repairs!</p>
+</section>
+
+<!-- WhatsApp Button -->
+<section class="contact-cta">
+    <h2><b><i>Have Questions?</i></b></h2>
+    <p>Send us a message on WhatsApp and our support team will assist you immediately!</p>
+    <a href="https://wa.me/237652352417" target="_blank" class="whatsapp-btn">Message on WhatsApp</a>
+</section>
+
+<footer>
+    <p>© 2026 NCYMOTORS</p>
+</footer>
+
+</body>
+</html>
+
+--- END OF FILE: .\services.php ---
+
+================================================================================
+
+--- START OF FILE: .\admin\assign.php ---
+
+<?php
+session_start();
+include("config/db.php"); // Correct path to your database
+
+if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'admin'){
+    header("Location: login.php");
+    exit();
+}
+
+// Assign mechanic to booking
+if(isset($_POST['assign'])){
+    $booking_id = $_POST['booking_id'];
+    $mechanic_id = $_POST['mechanic_id'];
+    $conn->query("UPDATE bookings SET mechanic_id='$mechanic_id', status='Assigned' WHERE id='$booking_id'");
+    $success = "Mechanic assigned successfully!";
+}
+
+// Fetch all pending bookings
+$bookings = $conn->query("SELECT b.*, u.full_name AS user_name 
+                          FROM bookings b 
+                          JOIN users u ON b.user_id = u.id 
+                          WHERE b.status='Pending'");
+
+// Fetch all mechanics
+$mechanics = $conn->query("SELECT * FROM users WHERE role='mechanic'");
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assign Mechanics - Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin:0;
+    font-family: 'Roboto', sans-serif;
+    background: #f5f7fa;
+}
+.navbar {
+    background:#cf2929;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.navbar h1 {margin:0; font-size:24px;}
+.navbar a {color:white; margin-left:20px; font-weight:bold; text-decoration:none; padding:8px 15px; border-radius:5px; transition:0.3s;}
+.navbar a:hover {background:#a00000;}
+.container { max-width:1200px; margin:30px auto; padding:0 20px; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { padding:12px 15px; text-align:left; border-bottom:1px solid #ddd; }
+th { background:#004aad; color:white; }
+tr:hover { background:#f1f1f1; }
+select, button { padding:8px 12px; border-radius:5px; border:1px solid #ccc; font-size:14px; }
+button { background:#004aad; color:white; border:none; cursor:pointer; transition:0.3s; }
+button:hover { background:#c00000; }
+.success { background:#d4edda; color:#155724; padding:10px 15px; border-radius:5px; margin-bottom:20px; text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <h1>Admin Dashboard</h1>
+    <div>
+        <span>Welcome, <?php echo $_SESSION['user_name']; ?></span>
+        <a href="index.php">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Assign Mechanics to Bookings</h2>
+
+    <?php if(isset($success)) echo "<div class='success'>$success</div>"; ?>
+
+    <?php if($bookings && $bookings->num_rows > 0): ?>
+    <table>
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Car Model</th>
+                <th>Car Plate</th>
+                <th>Problem</th>
+                <th>Assign Mechanic</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php while($booking = $bookings->fetch_assoc()): ?>
+            <tr>
+                <td><?php echo htmlspecialchars($booking['user_name']); ?></td>
+                <td><?php echo htmlspecialchars($booking['car_model']); ?></td>
+                <td><?php echo htmlspecialchars($booking['car_plate']); ?></td>
+                <td><?php echo htmlspecialchars($booking['problem_desc']); ?></td>
+                <td>
+                    <form method="POST" style="display:flex; gap:5px;">
+                        <input type="hidden" name="booking_id" value="<?php echo $booking['id']; ?>">
+                        <select name="mechanic_id" required>
+                            <option value="">Select Mechanic</option>
+                            <?php
+                            $mechanics->data_seek(0); // Reset pointer for each row
+                            while($mech = $mechanics->fetch_assoc()): ?>
+                                <option value="<?php echo $mech['id']; ?>"><?php echo htmlspecialchars($mech['full_name']); ?></option>
+                            <?php endwhile; ?>
+                        </select>
+                        <button type="submit" name="assign">Assign</button>
+                    </form>
+                </td>
+            </tr>
+            <?php endwhile; ?>
+        </tbody>
+    </table>
+    <?php else: ?>
+        <p>No pending bookings at the moment.</p>
+    <?php endif; ?>
+</div>
+
+</body>
+</html>
+
+--- END OF FILE: .\admin\assign.php ---
+
+================================================================================
+
+--- START OF FILE: .\admin\dashboard.php ---
+
+<?php
+session_start();
+// ✅ Fixed path to login
+if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'admin'){
+    header("Location: ../login.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #004aad, #c00000);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    color:white;
+}
+
+.navbar h1 {
+    margin:0;
+    font-weight:600;
+}
+
+.navbar .right {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.navbar span {
+    font-size:14px;
+}
+
+.navbar a {
+    text-decoration:none;
+    background:white;
+    color:#004aad;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.navbar a:hover {
+    background:#c00000;
+    color:white;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* TITLE */
+.title {
+    color:white;
+    margin-bottom:20px;
+}
+
+/* ===== CARDS GRID ===== */
+.cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:20px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:5px;
+    background:linear-gradient(to right,#004aad,#c00000);
+}
+
+.card:hover {
+    transform:translateY(-8px) scale(1.02);
+}
+
+/* ICON */
+.icon {
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+/* TEXT */
+.card h3 {
+    margin:10px 0;
+    color:#004aad;
+}
+
+.card p {
+    color:#555;
+    font-size:14px;
+}
+
+/* BUTTON */
+.card a {
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 15px;
+    background:#004aad;
+    color:white;
+    border-radius:8px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.card a:hover {
+    background:#c00000;
+}
+
+/* FOOTER SMALL */
+.footer {
+    text-align:center;
+    color:white;
+    margin-top:40px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h1>🚗 NCYMOTORS Admin</h1>
+
+    <div class="right">
+        <span>Welcome, <?php echo $_SESSION['user_name']; ?></span>
+        <a href="../logout.php">Logout</a>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+<h2 class="title">Dashboard Overview</h2>
+
+<div class="cards">
+
+    <div class="card">
+        <div class="icon">📋</div>
+        <h3>All Bookings</h3>
+        <p>View all customer repair requests and monitor activity.</p>
+        <a href="view_bookings.php">Open</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🧑‍🔧</div>
+        <h3>Assign Mechanics</h3>
+        <p>Assign available mechanics to pending repair jobs.</p>
+        <a href="assign.php">Assign Now</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">📦</div>
+        <h3>Manage Inventory</h3>
+        <p>Track spare parts, tools, and stock availability.</p>
+        <a href="../inventory.php">Manage</a>
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 NCYMOTORS • Admin Panel
+</div>
+
+</div>
+
+</body>
+</html>
+
+--- END OF FILE: .\admin\dashboard.php ---
+
+================================================================================
+
+--- START OF FILE: .\admin\view_bookings.php ---
+
+<?php
+session_start();
+include("../config/db.php");
+
+// ================= SECURITY =================
+if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'admin'){
+    header("Location: ../login.php");
+    exit();
+}
+
+// ================= ASSIGN MECHANIC =================
+if(isset($_POST['assign'])){
+
+    $booking_id = intval($_POST['booking_id']);
+    $mechanic_id = intval($_POST['mechanic_id']);
+
+    // Assign mechanic
+    $stmt = $conn->prepare("UPDATE booking SET mechanic_id=?, status='Assigned' WHERE id=?");
+
+    if(!$stmt){
+        die("SQL Error: " . $conn->error);
+    }
+
+    $stmt->bind_param("ii", $mechanic_id, $booking_id);
+
+    if($stmt->execute()){
+
+        // 🔥 Set mechanic BUSY
+        $stmt2 = $conn->prepare("UPDATE users SET status='Busy' WHERE id=?");
+        $stmt2->bind_param("i", $mechanic_id);
+        $stmt2->execute();
+
+        header("Location: view_bookings.php")
+        exit();
+
+    } else {
+        echo "Error: " . $conn->error;
+    }
+}
+
+// ================= FETCH BOOKINGS =================
+$bookings = $conn->query("
+    SELECT b.*, u.full_name AS user_name 
+    FROM booking b 
+    JOIN users u ON b.user_id = u.id 
+    ORDER BY b.id DESC
+");
+
+// ================= FETCH AVAILABLE MECHANICS =================
+$mechanics = $conn->query("
+    SELECT id, full_name 
+    FROM users 
+    WHERE role='mechanic' AND status='Available'
+");
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - View Bookings</title>
+
+<style>
+body {
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.navbar {
+    background:#004aad;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.container {
+    padding:20px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th {
+    background:#004aad;
+    color:white;
+}
+
+select {
+    padding:6px;
+    border-radius:5px;
+}
+
+button {
+    background:#004aad;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#c00000;
+}
+
+.status {
+    padding:5px 10px;
+    border-radius:5px;
+    color:white;
+}
+
+.pending { background:orange; }
+.assigned { background:green; }
+.completed { background:#007bff; }
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Admin Dashboard</h2>
+    <a href="index.php" style="color:white;">Logout</a>
+</div>
+
+<div class="container">
+
+<h2>All Bookings</h2>
+
+<?php if($bookings && $bookings->num_rows > 0): ?>
+
+<table>
+<tr>
+    <th>User</th>
+    <th>Car Model</th>
+    <th>Plate</th>
+    <th>Problem</th>
+    <th>Status</th>
+    <th>Assign Mechanic</th>
+</tr>
+
+<?php while($row = $bookings->fetch_assoc()): ?>
+
+<tr>
+
+<td><?php echo $row['user_name']; ?></td>
+<td><?php echo $row['car_model']; ?></td>
+<td><?php echo $row['car_plate']; ?></td>
+<td><?php echo $row['problem_desc']; ?></td>
+
+<td>
+    <span class="status <?php echo strtolower($row['status']); ?>">
+        <?php echo $row['status']; ?>
+    </span>
+</td>
+
+<td>
+
+<?php if($row['status'] == 'Pending'): ?>
+
+<form method="POST">
+
+<input type="hidden" name="booking_id" value="<?php echo $row['id']; ?>">
+
+<select name="mechanic_id" required>
+    <option value="">-- Select Mechanic --</option>
+
+    <?php 
+    if($mechanics && $mechanics->num_rows > 0){
+        while($mech = $mechanics->fetch_assoc()){
+            echo "<option value='".$mech['id']."'>".$mech['full_name']."</option>";
+        }
+        // 🔥 reset pointer so next row still gets data
+        $mechanics->data_seek(0);
+    } else {
+        echo "<option>No available mechanics</option>";
+    }
+    ?>
+
+</select>
+
+<button type="submit" name="assign">Assign</button>
+
+</form>
+
+<?php else: ?>
+    ✔ Assigned / Completed
+<?php endif; ?>
+
+</td>
+
+</tr>
+
+<?php endwhile; ?>
+
+</table>
+
+<?php else: ?>
+
+<p>No bookings found.</p>
+
+<?php endif; ?>
+
+</div>
+
+</body>
+</html>
+
+--- END OF FILE: .\admin\view_bookings.php ---
+
+================================================================================
+
+--- START OF FILE: .\mechanic\dashboard.php ---
+
+<?php
+session_start();
+include("../config/db.php");
+
+// Only mechanic allowed
+if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'mechanic'){
+    header("Location: ../login.php");
+    exit();
+}
+
+$mechanic_id = $_SESSION['user_id'];
+
+// ================= UPDATE STATUS =================
+if(isset($_POST['update_status'])){
+
+    $booking_id = $_POST['booking_id'];
+    $status = $_POST['status'];
+
+    // Update booking status
+    $stmt = $conn->prepare("UPDATE bookings SET status=? WHERE id=? AND mechanic_id=?");
+
+    if(!$stmt){
+        die("SQL Error: " . $conn->error);
+    }
+
+    $stmt->bind_param("sii", $status, $booking_id, $mechanic_id);
+    $stmt->execute();
+
+    // 🔥 If completed → mechanic becomes AVAILABLE again
+    if($status == "Completed"){
+        $stmt2 = $conn->prepare("UPDATE users SET status='Available' WHERE id=?");
+        $stmt2->bind_param("i", $mechanic_id);
+        $stmt2->execute();
+    }
+
+    header("Location: dashboard.php");
+    exit();
+}
+
+// ================= FETCH BOOKINGS =================
+$stmt = $conn->prepare("
+    SELECT b.*, u.full_name AS user_name 
+    FROM bookings b
+    JOIN users u ON b.user_id = u.id
+    WHERE b.mechanic_id = ?
+    ORDER BY b.created_at DESC
+");
+
+$stmt->bind_param("i", $mechanic_id);
+$stmt->execute();
+$result = $stmt->get_result();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mechanic Dashboard</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background: linear-gradient(to right, #004aad, #c00000);
+}
+
+/* NAVBAR */
+.navbar {
+    background: white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.navbar h2 {
+    color:#004aad;
+}
+
+.navbar a {
+    text-decoration:none;
+    background:#c00000;
+    color:white;
+    padding:8px 15px;
+    border-radius:5px;
+}
+
+/* CONTAINER */
+.container {
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* TITLE */
+.title {
+    color:white;
+    margin-bottom:20px;
+}
+
+/* CARD */
+.card {
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform:translateY(-5px);
+}
+
+/* STATUS BADGE */
+.status {
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+    color:white;
+    display:inline-block;
+}
+
+.pending { background:#f0ad4e; }
+.progress { background:#5bc0de; }
+.done { background:#28a745; }
+
+/* FORM */
+form {
+    margin-top:15px;
+}
+
+select {
+    padding:8px;
+    border-radius:5px;
+    border:1px solid #ccc;
+    margin-right:10px;
+}
+
+/* BUTTON */
+button {
+    background:#004aad;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#c00000;
+}
+
+/* EMPTY STATE */
+.empty {
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Mechanic Dashboard</h2>
+    <a href="../logout.php">Logout</a>
+</div>
+
+<div class="container">
+
+<h2 class="title">Assigned Repairs</h2>
+
+<?php if($result->num_rows > 0): ?>
+
+<?php while($row = $result->fetch_assoc()): ?>
+
+<div class="card">
+
+    <h3><?php echo $row['car_model']; ?> (<?php echo $row['car_plate']; ?>)</h3>
+
+    <p><strong>Customer:</strong> <?php echo $row['user_name']; ?></p>
+    <p><strong>Problem:</strong> <?php echo $row['problem_desc']; ?></p>
+
+    <p>
+        <strong>Status:</strong>
+        <span class="status 
+            <?php 
+                if($row['status']=='Pending') echo 'pending';
+                elseif($row['status']=='In Progress') echo 'progress';
+                else echo 'done';
+            ?>">
+            <?php echo $row['status']; ?>
+        </span>
+    </p>
+
+    <!-- UPDATE STATUS -->
+    <form method="POST">
+        <input type="hidden" name="booking_id" value="<?php echo $row['id']; ?>">
+
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <button type="submit" name="update_status">Update</button>
+    </form>
+
+</div>
+
+<?php endwhile; ?>
+
+<?php else: ?>
+
+<div class="empty">
+    <h3>No assigned jobs yet</h3>
+    <p>Once admin assigns you a job, it will appear here.</p>
+</div>
+
+<?php endif; ?>
+
+</div>
+
+</body>
+</html>
+
+--- END OF FILE: .\mechanic\dashboard.php ---
+
+================================================================================
+
+--- START OF FILE: .\user\book_repair.php ---
+
+<?php
+session_start();
+include("../config/db.php");
+
+// Ensure user is logged in
+if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'user'){
+    header("Location: ../login.php");
+    exit();
+}
+
+$error = "";
+
+// Handle form submission
+if(isset($_POST['book_repair'])){
+    $car_model = trim($_POST['car_model']);
+    $car_plate = trim($_POST['car_plate']);
+    $problem_desc = trim($_POST['problem_desc']);
+    $user_id = $_SESSION['user_id'];
+
+    if($car_model && $car_plate && $problem_desc){
+
+        // ✅ Correct table name: bookings
+        $stmt = $conn->prepare("INSERT INTO bookings(user_id, car_model, car_plate, problem_desc, status) VALUES (?, ?, ?, ?, ?)");
+
+        $status = "Pending";
+        $stmt->bind_param("issss", $user_id, $car_model, $car_plate, $problem_desc, $status);
+
+        if($stmt->execute()){
+            // ✅ Redirect after booking
+            header("Location: dashboard.php?success=1");
+            exit();
+        } else {
+            $error = "Error booking repair: " . $conn->error;
+        }
+    } else {
+        $error = "Please fill in all fields.";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Repair - NCYMOTORS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to right, #004aad, #c00000);
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container {
+    background:white;
+    max-width:600px;
+    width:100%;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align:center;
+    margin-bottom:25px;
+    color:#004aad;
+}
+
+input, textarea {
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button {
+    width:100%;
+    padding:14px;
+    background:#004aad;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#c00000;
+}
+
+.error {
+    background:#f8d7da;
+    color:#721c24;
+    padding:10px;
+    margin-bottom:15px;
+    border-radius:5px;
+    text-align:center;
+}
+
+a {
+    display:block;
+    margin-top:15px;
+    text-align:center;
+    color:#004aad;
+    text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Book a Car Repair</h2>
+
+    <?php if($error) echo "<div class='error'>$error</div>"; ?>
+
+    <form method="POST">
+        <input type="text" name="car_model" placeholder="Car Model (e.g Toyota Corolla)" required>
+        <input type="text" name="car_plate" placeholder="Plate Number (e.g ABC-1234)" required>
+        <textarea name="problem_desc" placeholder="Describe the problem..." required></textarea>
+
+        <button type="submit" name="book_repair">Book Repair</button>
+    </form>
+
+    <a href="dashboard.php">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>
+
+--- END OF FILE: .\user\book_repair.php ---
+
+================================================================================
+
+--- START OF FILE: .\user\dashboard.php ---
+
+<?php
+session_start();
+if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'user'){
+    header("Location: ../login.php");
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NCYMOTORS</title>
+<style>
+body {margin:0;font-family:'Segoe UI',sans-serif;background:#f5f7fa;color:#333;}
+a{text-decoration:none;color:#fff;}
+.navbar{background:#cf2929;color:white;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;}
+.navbar h1{margin:0;font-size:24px;}
+.navbar a{color:white;margin-left:20px;font-weight:bold;padding:8px 15px;border-radius:5px;transition:0.3s;}
+.navbar a:hover{background:#a00000;}
+.dashboard{max-width:1200px;margin:30px auto;padding:0 20px;}
+.cards{display:flex;flex-wrap:wrap;gap:20px;}
+.card{flex:1 1 250px;background:#0074d9;color:white;border-radius:10px;padding:20px;box-shadow:0 5px 15px rgba(0,0,0,0.2);transition:transform 0.3s, background 0.3s;}
+.card:hover{transform:translateY(-5px);background:#005bb5;}
+.card h3{margin:0 0 10px 0;font-size:20px;}
+.card p{margin:0;font-size:16px;}
+@media(max-width:768px){.cards{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+<h1>User Dashboard</h1>
+<div>
+<span>Welcome, <?php echo $_SESSION['user_name']; ?></span>
+<a href="../logout.php">Logout</a>
+</div>
+</div>
+
+<div class="dashboard">
+<div class="cards">
+    <div class="card">
+        <h3>Book a Repair</h3>
+        <p>Schedule your car repair with trusted mechanics.</p>
+        <a href="book_repair.php" style="color:yellow;"><b>Go</b></a>
+    </div>
+    <div class="card">
+        <h3>My Bookings</h3>
+        <p>Check the status of your repair bookings.</p>
+        <a href="my_bookings.php" style="color:yellow;"><b>Go</b></a>
+    </div>
+</div>
+</div>
+
+</body>
+</html>
+
+--- END OF FILE: .\user\dashboard.php ---
+
+================================================================================
+
