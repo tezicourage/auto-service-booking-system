@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $password = "";
-$database = "garage";
+$database = "auto-service-booking-system";
 
 $conn = new mysqli($host, $user, $password, $database);
 
