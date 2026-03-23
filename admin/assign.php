@@ -35,7 +35,7 @@ $mechanics = $conn->query("SELECT * FROM users WHERE role='mechanic' AND status=
     </style>
 </head>
 <body>
-    <?php include("sidebar.php"); ?>
+    <?php include("include/sidebar.php"); ?>
     <div class="main-content">
         <h1>Staff Assignment</h1>
         <div class="table-container">
