@@ -2,51 +2,20 @@
 session_start();
 include("../config/db.php");
 
-// Only mechanic allowed
 if(!isset($_SESSION['user_id']) || $_SESSION['user_role'] != 'mechanic'){
     header("Location: ../login.php");
     exit();
 }
 
-$mechanic_id = $_SESSION['user_id'];
+$mech_id = $_SESSION['user_id'];
 
-// ================= UPDATE STATUS =================
-if(isset($_POST['update_status'])){
+// Logic: Stats for Mechanic
+$active_count = $conn->query("SELECT id FROM bookings WHERE mechanic_id = '$mech_id' AND status != 'Completed'")->num_rows;
+$finished_count = $conn->query("SELECT id FROM bookings WHERE mechanic_id = '$mech_id' AND status = 'Completed'")->num_rows;
 
-    $booking_id = $_POST['booking_id'];
-    $status = $_POST['status'];
-
-    // Update booking status
-    $stmt = $conn->prepare("UPDATE bookings SET status=? WHERE id=? AND mechanic_id=?");
-
-    if(!$stmt){
-        die("SQL Error: " . $conn->error);
-    }
-
-    $stmt->bind_param("sii", $status, $booking_id, $mechanic_id);
-    $stmt->execute();
-
-    // 🔥 If completed → mechanic becomes AVAILABLE again
-    if($status == "Completed"){
-        $stmt2 = $conn->prepare("UPDATE users SET status='Available' WHERE id=?");
-        $stmt2->bind_param("i", $mechanic_id);
-        $stmt2->execute();
-    }
-
-    header("Location: dashboard.php");
-    exit();
-}
-
-// ================= FETCH BOOKINGS =================
-$stmt = $conn->prepare("
-    SELECT b.*, u.full_name AS user_name 
-    FROM bookings b
-    JOIN users u ON b.user_id = u.id
-    WHERE b.mechanic_id = ?
-    ORDER BY b.created_at DESC
-");
-
-$stmt->bind_param("i", $mechanic_id);
+// Fetch active jobs
+$stmt = $conn->prepare("SELECT b.*, u.full_name FROM bookings b JOIN users u ON b.user_id = u.id WHERE b.mechanic_id = ? AND b.status != 'Completed' ORDER BY b.created_at ASC");
+$stmt->bind_param("i", $mech_id);
 $stmt->execute();
 $result = $stmt->get_result();
 ?>
@@ -54,176 +23,63 @@ $result = $stmt->get_result();
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Mechanic Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanic Dashboard | NCYMOTORS</title>
+    <style>
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .welcome-msg { margin-bottom: 25px; }
+        .welcome-msg h1 { font-size: 26px; color: #333; margin: 0; }
 
-<style>
-body {
-    margin:0;
-    font-family:'Segoe UI',sans-serif;
-    background: linear-gradient(to right, #004aad, #c00000);
-}
+        /* Stats Cards to blend with Admin/User style */
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 4px solid var(--dark-blue); }
+        .stat-card h4 { margin: 0; color: #999; font-size: 12px; text-transform: uppercase; }
+        .stat-card .number { font-size: 28px; font-weight: 700; color: #333; margin: 5px 0; }
 
-/* NAVBAR */
-.navbar {
-    background: white;
-    padding:15px 30px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    box-shadow:0 5px 15px rgba(0,0,0,0.1);
-}
-
-.navbar h2 {
-    color:#004aad;
-}
-
-.navbar a {
-    text-decoration:none;
-    background:#c00000;
-    color:white;
-    padding:8px 15px;
-    border-radius:5px;
-}
-
-/* CONTAINER */
-.container {
-    max-width:1100px;
-    margin:40px auto;
-    padding:20px;
-}
-
-/* TITLE */
-.title {
-    color:white;
-    margin-bottom:20px;
-}
-
-/* CARD */
-.card {
-    background:white;
-    border-radius:15px;
-    padding:20px;
-    margin-bottom:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.2);
-    transition:0.3s;
-}
-
-.card:hover {
-    transform:translateY(-5px);
-}
-
-/* STATUS BADGE */
-.status {
-    padding:6px 12px;
-    border-radius:20px;
-    font-size:13px;
-    color:white;
-    display:inline-block;
-}
-
-.pending { background:#f0ad4e; }
-.progress { background:#5bc0de; }
-.done { background:#28a745; }
-
-/* FORM */
-form {
-    margin-top:15px;
-}
-
-select {
-    padding:8px;
-    border-radius:5px;
-    border:1px solid #ccc;
-    margin-right:10px;
-}
-
-/* BUTTON */
-button {
-    background:#004aad;
-    color:white;
-    border:none;
-    padding:8px 15px;
-    border-radius:5px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-button:hover {
-    background:#c00000;
-}
-
-/* EMPTY STATE */
-.empty {
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    text-align:center;
-}
-</style>
+        .job-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .job-card { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; position: relative; }
+        .job-card:hover { transform: translateY(-5px); }
+        .status-tag { position: absolute; top: 15px; right: 15px; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #eee; text-transform: uppercase;}
+        
+        .btn-open { display: block; text-align: center; background: #004aad; color: white; padding: 12px; border-radius: 8px; text-decoration: none; margin-top: 20px; font-size: 14px; font-weight: 600; transition: 0.3s; }
+        .btn-open:hover { background: #c0392b; }
+    </style>
 </head>
-
 <body>
+    <?php include("includes/mech_nav.php"); ?>
 
-<div class="navbar">
-    <h2>Mechanic Dashboard</h2>
-    <a href="../logout.php">Logout</a>
-</div>
+    <div class="container">
+        <div class="welcome-msg">
+            <h1>Workshop Desk</h1>
+            <p style="color:#777;">Manage your assigned vehicle repairs.</p>
+        </div>
 
-<div class="container">
+        <div class="stats-row">
+            <div class="stat-card"><h4>Pending Jobs</h4><div class="number"><?php echo $active_count; ?></div></div>
+            <div class="stat-card" style="border-top-color: #27ae60;"><h4>Jobs Completed</h4><div class="number"><?php echo $finished_count; ?></div></div>
+        </div>
 
-<h2 class="title">Assigned Repairs</h2>
-
-<?php if($result->num_rows > 0): ?>
-
-<?php while($row = $result->fetch_assoc()): ?>
-
-<div class="card">
-
-    <h3><?php echo $row['car_model']; ?> (<?php echo $row['car_plate']; ?>)</h3>
-
-    <p><strong>Customer:</strong> <?php echo $row['user_name']; ?></p>
-    <p><strong>Problem:</strong> <?php echo $row['problem_desc']; ?></p>
-
-    <p>
-        <strong>Status:</strong>
-        <span class="status 
-            <?php 
-                if($row['status']=='Pending') echo 'pending';
-                elseif($row['status']=='In Progress') echo 'progress';
-                else echo 'done';
-            ?>">
-            <?php echo $row['status']; ?>
-        </span>
-    </p>
-
-    <!-- UPDATE STATUS -->
-    <form method="POST">
-        <input type="hidden" name="booking_id" value="<?php echo $row['id']; ?>">
-
-        <select name="status">
-            <option value="Pending">Pending</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Completed">Completed</option>
-        </select>
-
-        <button type="submit" name="update_status">Update</button>
-    </form>
-
-</div>
-
-<?php endwhile; ?>
-
-<?php else: ?>
-
-<div class="empty">
-    <h3>No assigned jobs yet</h3>
-    <p>Once admin assigns you a job, it will appear here.</p>
-</div>
-
-<?php endif; ?>
-
-</div>
-
+        <h2 style="font-size: 18px; color: #333; margin-bottom: 20px;">Your Active Tasks</h2>
+        
+        <?php if($result->num_rows > 0): ?>
+            <div class="job-grid">
+                <?php while($row = $result->fetch_assoc()): ?>
+                <div class="job-card">
+                    <span class="status-tag"><?php echo $row['status']; ?></span>
+                    <h3 style="margin:0; color:#c0392b;"><?php echo $row['car_model']; ?></h3>
+                    <p style="font-size:12px; color:#aaa; margin-bottom:15px;">Plate: <?php echo $row['car_plate']; ?></p>
+                    <p style="font-size:14px; color:#555;"><strong>Owner:</strong> <?php echo $row['full_name']; ?></p>
+                    <p style="font-size:14px; color:#666;"><strong>Issue:</strong> <?php echo substr($row['problem_desc'], 0, 50); ?>...</p>
+                    <a href="job_details.php?id=<?php echo $row['id']; ?>" class="btn-open">Update Job Card</a>
+                </div>
+                <?php endwhile; ?>
+            </div>
+        <?php else: ?>
+            <div style="background:white; padding:40px; text-align:center; border-radius:15px; color:#999;">
+                No active jobs. Check with admin for new assignments.
+            </div>
+        <?php endif; ?>
+    </div>
 </body>
 </html>
