@@ -5,116 +5,268 @@ include("includes/header.php");
 ?>
 
 <style>
-/* ===== INVENTORY SPECIFIC CSS ===== */
-.inventory-bg {
-    background: url("assets/images/what.jpeg") center/cover fixed;
-    margin: 0;
-    padding: 0;
+/* ==========================================
+   REUSABLE DESIGN SYSTEM (CSS VARIABLES)
+   ========================================== */
+:root {
+    --primary-blue: #004aad;
+    --primary-red: #c0392b;
+    --accent-red: #e74c3c;
+    --success-green: #28a745;
+    --warning-orange: #ff9800;
+    --white: #ffffff;
+    --text-muted: #555;
+    --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+    --shadow-heavy: 0 10px 30px rgba(0,0,0,0.3);
+    --radius-lg: 15px;
+    --radius-sm: 8px;
+    --transition: all 0.3s ease;
 }
-.overlay { background: linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.6)); min-height: 100vh; padding: 50px 30px; }
-.title { text-align: center; color: white; font-size: 45px; margin-bottom: 20px; }
-.search-container { text-align: center; margin-bottom: 40px; }
-.search-container input { width: 100%; max-width: 400px; padding: 15px; border-radius: 30px; border: none; outline: none; font-size: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); font-family: inherit;}
 
-.parts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 25px; max-width: 1200px; margin: auto;}
-.part-card { background: white; border-radius: 15px; overflow: hidden; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); transition: 0.4s; position: relative; }
-.part-card:hover { transform: translateY(-10px) scale(1.02); }
-.part-card img { width: 100%; height: 180px; object-fit: cover; border-bottom: 3px solid #c0392b;}
-.part-card h3 { margin: 15px 10px 5px 10px; color: #004aad; font-size: 20px; }
-.part-card p { color: #555; padding: 0 10px; font-size: 14px; margin-bottom: 15px;}
-.stock { position: absolute; top: 10px; left: 10px; background: #28a745; color: white; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;}
-.stock.low { background: #ff9800; }
-.part-card button { background: linear-gradient(to right, #c00000, #e74c3c); color: white; border: none; padding: 10px 20px; margin-bottom: 20px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.3s; width: 80%;}
-.part-card button:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(192,0,0,0.4); }
+/* ==========================================
+   PAGE LAYOUT & BACKGROUND
+   ========================================== */
+.inventory-container {
+    position: relative;
+    background: url("assets/images/what.jpeg") center/cover no-repeat fixed;
+    min-height: 100vh;
+}
+
+/* Dark Overlay to make content pop */
+.inventory-overlay {
+    background: linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.65));
+    min-height: 100vh;
+    padding: 60px 5%;
+}
+
+.inventory-title {
+    text-align: center;
+    color: var(--white);
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   MODERN SEARCH BAR
+   ========================================== */
+.search-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.search-wrapper input {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px 25px;
+    border-radius: 40px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: inherit;
+    box-shadow: var(--shadow-heavy);
+    transition: var(--transition);
+}
+
+.search-wrapper input:focus {
+    box-shadow: 0 0 0 5px rgba(192, 57, 43, 0.3);
+}
+
+/* ==========================================
+   RESPONSIVE PARTS GRID
+   ========================================== */
+.parts-grid {
+    display: grid;
+    /* repeat(auto-fit) makes it automatically responsive */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- PART CARD COMPONENT --- */
+.part-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    position: relative;
+}
+
+.part-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.part-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 4px solid var(--primary-red);
+}
+
+.part-content {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.part-card h3 {
+    margin: 0 0 10px 0;
+    color: var(--primary-blue);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.part-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* --- BADGES --- */
+.stock-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--success-green);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.stock-badge.low {
+    background: var(--warning-orange);
+}
+
+/* --- REUSABLE BUTTON --- */
+.btn-request {
+    margin-top: auto;
+    background: linear-gradient(135deg, var(--primary-red), var(--accent-red));
+    color: var(--white);
+    border: none;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-request:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+}
+
+/* ==========================================
+   MOBILE MEDIA QUERIES
+   ========================================== */
+@media (max-width: 768px) {
+    .inventory-overlay {
+        padding: 40px 20px;
+    }
+    
+    .inventory-container {
+        background-attachment: scroll; /* Fixed backgrounds jitter on mobile */
+    }
+
+    .parts-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+}
 </style>
 
-<div class="inventory-bg">
-    <div class="overlay">
-        <h1 class="title">Spare Parts Inventory</h1>
+<div class="inventory-container">
+    <div class="inventory-overlay">
+        
+        <h1 class="inventory-title">Spare Parts Inventory</h1>
 
-        <div class="search-container">
-            <input type="text" id="searchBar" placeholder="🔍 Search spare parts...">
+        <div class="search-wrapper">
+            <input type="text" id="searchBar" placeholder="🔍 Search by name or category...">
         </div>
 
         <div class="parts-grid" id="partsGrid">
-            <!-- PARTS LIST -->
+            
+            <!-- PART: Engine -->
             <div class="part-card">
-                <img src="assets/images/da.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Engine</h3>
-                <p>High quality car engine</p>
-                <button onclick="requestPart('Engine')">Request Part</button>
+                <span class="stock-badge">In Stock</span>
+                <img src="assets/images/da.jpeg" alt="Engine">
+                <div class="part-content">
+                    <h3>Engine Block</h3>
+                    <p>High quality durable car engine compatible with most sedans.</p>
+                    <button class="btn-request" onclick="requestPart('Engine Block')">Request Info</button>
+                </div>
             </div>
+
+            <!-- PART: Head Lamp -->
             <div class="part-card">
-                <img src="assets/images/mir.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Head Lamp</h3>
-                <p>Durable car head lamp</p>
-                <button onclick="requestPart('Head Lamp')">Request Part</button>
+                <span class="stock-badge">In Stock</span>
+                <img src="assets/images/mir.jpeg" alt="Head Lamp">
+                <div class="part-content">
+                    <h3>LED Head Lamp</h3>
+                    <p>Crystal clear durability with advanced night-vision lighting.</p>
+                    <button class="btn-request" onclick="requestPart('LED Head Lamp')">Request Info</button>
+                </div>
             </div>
+
+            <!-- PART: Brake Pad -->
             <div class="part-card">
-                <img src="assets/images/net.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Engine Plug</h3>
-                <p>Strong engine plug</p>
-                <button onclick="requestPart('Engine Plug')">Request Part</button>
+                <span class="stock-badge low">Low Stock</span>
+                <img src="assets/images/pat.jpeg" alt="Brake Pad">
+                <div class="part-content">
+                    <h3>Performance Brake Pads</h3>
+                    <p>High performance ceramic pads for maximum safety.</p>
+                    <button class="btn-request" onclick="requestPart('Brake Pads')">Request Info</button>
+                </div>
             </div>
+
+            <!-- PART: Battery -->
             <div class="part-card">
-                <img src="assets/images/nit.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Crank Shaft</h3>
-                <p>Strong crank shaft</p>
-                <button onclick="requestPart('Crank Shaft')">Request Part</button>
+                <span class="stock-badge">In Stock</span>
+                <img src="assets/images/sa.jpeg" alt="Car Battery">
+                <div class="part-content">
+                    <h3>Heavy Duty Battery</h3>
+                    <p>Long lasting 12V battery with 2 years warranty.</p>
+                    <button class="btn-request" onclick="requestPart('Car Battery')">Request Info</button>
+                </div>
             </div>
+
+            <!-- PART: Tires -->
             <div class="part-card">
-                <img src="assets/images/pat.jpeg">
-                <span class="stock low">Low Stock</span>
-                <h3>Brake Pad</h3>
-                <p>High performance brake pad</p>
-                <button onclick="requestPart('Brake Pad')">Request Part</button>
+                <span class="stock-badge">In Stock</span>
+                <img src="assets/images/widh.jpeg" alt="Car Tires">
+                <div class="part-content">
+                    <h3>All-Terrain Tires</h3>
+                    <p>Strong durable tires for bumpy roads and long distance.</p>
+                    <button class="btn-request" onclick="requestPart('Car Tires')">Request Info</button>
+                </div>
             </div>
+
+            <!-- PART: Shock Absorber -->
             <div class="part-card">
-                <img src="assets/images/sa.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Car Battery</h3>
-                <p>Strong car battery</p>
-                <button onclick="requestPart('Car Battery')">Request Part</button>
+                <span class="stock-badge">In Stock</span>
+                <img src="assets/images/wha.jpeg" alt="Shock Absorber">
+                <div class="part-content">
+                    <h3>Hydraulic Shocks</h3>
+                    <p>Premium suspension system for a smooth driving experience.</p>
+                    <button class="btn-request" onclick="requestPart('Shock Absorber')">Request Info</button>
+                </div>
             </div>
-            <div class="part-card">
-                <img src="assets/images/door.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Car Door</h3>
-                <p>Strong car doors</p>
-                <button onclick="requestPart('Car Door')">Request Part</button>
-            </div>
-            <div class="part-card">
-                <img src="assets/images/shell.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Engine Oil</h3>
-                <p>High quality oil</p>
-                <button onclick="requestPart('Engine Oil')">Request Part</button>
-            </div>
-            <div class="part-card">
-                <img src="assets/images/15.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Wheel End</h3>
-                <p>Durable wheel component</p>
-                <button onclick="requestPart('Wheel End')">Request Part</button>
-            </div>
-            <div class="part-card">
-                <img src="assets/images/wha.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Shock Absorber</h3>
-                <p>Strong suspension system</p>
-                <button onclick="requestPart('Shock Absorber')">Request Part</button>
-            </div>
-            <div class="part-card">
-                <img src="assets/images/widh.jpeg">
-                <span class="stock">In Stock</span>
-                <h3>Car Tires</h3>
-                <p>Strong durable tires</p>
-                <button onclick="requestPart('Car Tires')">Request Part</button>
-            </div>
+
         </div>
     </div>
 </div>
@@ -124,14 +276,16 @@ include("includes/header.php");
 document.getElementById("searchBar").addEventListener("keyup", function(){
     let filter = this.value.toLowerCase();
     let cards = document.querySelectorAll(".part-card");
+    
     cards.forEach(card => {
-        let text = card.innerText.toLowerCase();
-        card.style.display = text.includes(filter) ? "" : "none";
+        // Search inside h3 and p tags
+        let text = card.querySelector(".part-content").innerText.toLowerCase();
+        card.style.display = text.includes(filter) ? "flex" : "none";
     });
 });
 
-function requestPart(part){
-    alert(part + " request sent. Our mechanic will confirm availability.");
+function requestPart(partName){
+    alert("Inquiry for '" + partName + "' has been sent. A mechanic will contact you shortly.");
 }
 </script>
 

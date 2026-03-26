@@ -4,92 +4,277 @@ include("includes/header.php");
 ?>
 
 <style>
-/* ===== UNIQUE CSS FOR CONTACT PAGE ONLY ===== */
+/* ==========================================
+   REUSABLE DESIGN SYSTEM (Shared Variables)
+   ========================================== */
+:root {
+    --primary-red: #c0392b;
+    --secondary-red: #e74c3c;
+    --primary-blue: #004aad;
+    --white: #ffffff;
+    --text-dark: #333;
+    --text-muted: #666;
+    --bg-light: #f4f6f9;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --radius: 15px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
 .contact-hero {
-    background: linear-gradient(rgba(0,74,173,0.7), rgba(192,0,0,0.7)), url('assets/images/mix.jpeg') center/cover no-repeat;
-    color: white;
+    background: linear-gradient(rgba(0, 74, 173, 0.7), rgba(192, 0, 0, 0.7)), url('assets/images/mix.jpeg') center/cover no-repeat fixed;
+    color: var(--white);
     text-align: center;
     padding: 120px 20px;
 }
-.contact-hero h1 { font-size: 45px; margin-bottom: 10px; }
-.contact-hero p { font-size: 18px; }
 
-.contact-container { max-width: 1100px; margin: auto; padding: 60px 20px; display: flex; gap: 40px; flex-wrap: wrap; }
-.contact-form { flex: 1; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
-.contact-form h2 { margin-bottom: 20px; color: #c00000; }
-.contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; font-family: inherit; }
-.contact-form button { background: #004aad; color: white; border: none; padding: 12px 25px; font-size: 16px; border-radius: 5px; cursor: pointer; transition: 0.3s; width: 100%; font-weight: bold; }
-.contact-form button:hover { background: #c00000; }
+.contact-hero h1 { 
+    font-size: clamp(32px, 5vw, 48px); 
+    margin-bottom: 10px; 
+    font-weight: 700;
+}
 
-.contact-info { flex: 1; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
-.contact-info h2 { margin-bottom: 20px; color: #c00000; }
-.info-box { margin-bottom: 20px; font-size: 16px; }
-.info-box strong { color: #004aad; display: block; margin-bottom: 5px;}
-.info-box p { color: #555; margin: 0; }
+.contact-hero p { 
+    font-size: 18px; 
+    opacity: 0.9;
+}
 
-.whatsapp-btn { display: inline-block; margin-top: 10px; background: #25D366; color: white; padding: 12px 25px; border-radius: 5px; font-weight: bold; transition: 0.3s; text-align: center; width: 100%; }
-.whatsapp-btn:hover { background: #128C7E; }
+/* ==========================================
+   CONTACT CONTENT GRID
+   ========================================== */
+.contact-wrapper {
+    max-width: 1200px;
+    margin: -50px auto 50px; /* Overlap the hero slightly */
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
 
-.map { width: 100%; height: 400px; margin-top: 20px; }
-.map iframe { width: 100%; height: 100%; border: none; }
+.contact-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
 
-@media(max-width:768px){
-    .contact-container { flex-direction: column; }
-    .contact-hero h1 { font-size: 35px; }
+.contact-card h2 {
+    margin-bottom: 25px;
+    color: var(--primary-red);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- FORM STYLING --- */
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: var(--transition);
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background: #fdfdfd;
+}
+
+.btn-send {
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.btn-send:hover {
+    background: var(--primary-red);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(192, 0, 0, 0.2);
+}
+
+/* --- INFO SECTION --- */
+.info-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.info-icon {
+    font-size: 20px;
+    color: var(--primary-red);
+    background: #fff0f0;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.info-content strong {
+    display: block;
+    color: var(--primary-blue);
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.info-content p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.whatsapp-card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: var(--transition);
+    margin-top: 20px;
+}
+
+.whatsapp-card-btn:hover {
+    background: #128C7E;
+    transform: scale(1.02);
+}
+
+/* ==========================================
+   MAP SECTION
+   ========================================== */
+.map-container {
+    width: 100%;
+    height: 450px;
+    margin-top: 50px;
+    filter: grayscale(0.2);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ==========================================
+   RESPONSIVENESS
+   ========================================== */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        margin-top: 20px;
+        grid-template-columns: 1fr;
+    }
+    .contact-hero {
+        padding: 80px 20px;
+    }
+    .contact-card {
+        padding: 25px;
+    }
 }
 </style>
 
+<!-- HERO SECTION -->
 <section class="contact-hero">
-    <h1>Contact Us</h1>
-    <p>Need help with your vehicle? Our team is ready to assist you.</p>
+    <h1>Get In Touch</h1>
+    <p>Have questions about your vehicle? Our experts are here to help.</p>
 </section>
 
-<section class="contact-container">
-    <!-- FORM -->
-    <div class="contact-form">
-        <h2>Send Us a Message</h2>
-        <form id="contactForm">
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
-            <textarea rows="6" placeholder="How can we help you?" required></textarea>
-            <button type="submit">Send Message</button>
+<!-- MAIN CONTENT -->
+<section class="contact-wrapper">
+    
+    <!-- CONTACT FORM CARD -->
+    <div class="contact-card">
+        <h2>📩 Send a Message</h2>
+        <form id="contactForm" class="contact-form">
+            <input type="text" placeholder="Your Full Name" required>
+            <input type="email" placeholder="Your Email Address" required>
+            <textarea rows="5" placeholder="How can we assist you today?" required></textarea>
+            <button type="submit" class="btn-send">Send Message</button>
         </form>
     </div>
 
-    <!-- CONTACT INFO -->
-    <div class="contact-info">
-        <h2>Our Information</h2>
-        <div class="info-box">
-            <strong>📍 Location:</strong>
-            <p>Bamenda, Cameroon</p>
+    <!-- CONTACT INFO CARD -->
+    <div class="contact-card">
+        <h2>📍 Workshop Info</h2>
+        
+        <div class="info-item">
+            <div class="info-icon">🏢</div>
+            <div class="info-content">
+                <strong>Our Location</strong>
+                <p>Bamenda, North West Region, Cameroon</p>
+            </div>
         </div>
-        <div class="info-box">
-            <strong>📞 Phone:</strong>
-            <p>+237 652352417</p>
+
+        <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div class="info-content">
+                <strong>Phone Number</strong>
+                <p>+237 652 352 417</p>
+            </div>
         </div>
-        <div class="info-box">
-            <strong>📧 Email:</strong>
-            <p>ncymoto@gmail.com</p>
+
+        <div class="info-item">
+            <div class="info-icon">✉️</div>
+            <div class="info-content">
+                <strong>Email Address</strong>
+                <p>ncymoto@gmail.com</p>
+            </div>
         </div>
-        <div class="info-box">
-            <strong>⏰ Working Hours:</strong>
-            <p>Mon - Sat : 8:00 AM - 6:00 PM</p>
+
+        <div class="info-item">
+            <div class="info-icon">⏰</div>
+            <div class="info-content">
+                <strong>Working Hours</strong>
+                <p>Mon - Sat: 8:00 AM - 6:00 PM</p>
+            </div>
         </div>
-        <a href="https://wa.me/237652352417" target="_blank" class="whatsapp-btn">Chat With Us on WhatsApp</a>
+
+        <a href="https://wa.me/237652352417" target="_blank" class="whatsapp-card-btn">
+            Chat with Us on WhatsApp
+        </a>
     </div>
+
 </section>
 
-<!-- MAP -->
-<section class="map">
-    <iframe src="https://maps.google.com/maps?q=bamenda&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+<!-- FULL WIDTH MAP -->
+<section class="map-container">
+    <iframe src="https://maps.google.com/maps?q=bamenda&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
 </section>
 
 <script>
 /* Simple contact form feedback */
 document.getElementById("contactForm").addEventListener("submit", function(e){
     e.preventDefault();
-    alert("Thank you! Your message has been sent to our administration.");
-    this.reset(); // Clears the form after submission
+    alert("Thank you! Your message has been sent to NCYMOTORS administration.");
+    this.reset();
 });
 </script>
 

@@ -4,106 +4,283 @@ include("includes/header.php");
 ?>
 
 <style>
-/* ===== UNIQUE CSS FOR SERVICES PAGE ONLY ===== */
+/* ==========================================
+   REUSABLE DESIGN SYSTEM (CSS VARIABLES)
+   ========================================== */
+:root {
+    --primary-red: #c0392b;
+    --secondary-red: #e74c3c;
+    --primary-blue: #004aad;
+    --bg-light: #f4f6f9;
+    --white: #ffffff;
+    --text-dark: #333;
+    --text-muted: #666;
+    --radius: 15px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section-padding { padding: 80px 0; }
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
 .hero-services {
-    background: linear-gradient(rgba(0,74,173,0.7), rgba(192,0,0,0.7)), url('assets/images/mix.jpeg') center/cover no-repeat;
-    color: white;
+    background: linear-gradient(rgba(0, 74, 173, 0.7), rgba(192, 57, 43, 0.7)), 
+                url('assets/images/mix.jpeg') center/cover no-repeat fixed;
+    color: var(--white);
     text-align: center;
     padding: 120px 20px;
 }
-.hero-services h2 { font-size: 48px; margin-bottom: 20px; color: white; }
-.hero-services p { font-size: 20px; margin-bottom: 30px; }
-.hero-services a { background: #c00; color: white; padding: 15px 30px; font-size: 18px; border-radius: 5px; transition: background 0.3s; }
-.hero-services a:hover { background: #a00000; }
 
-.services-list { padding: 60px 20px; max-width: 1200px; margin: auto; }
-.service-item { display: flex; background-color: #b0d1e7; align-items: center; margin-bottom: 60px; flex-wrap: wrap; border-radius: 15px; }
-.service-item:nth-child(even) { flex-direction: row-reverse; }
-.service-item img { width: 500px; max-width: 100%; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-.service-content { flex: 1; padding: 40px; }
-.service-content h3 { font-size: 28px; margin-bottom: 15px; color: #004aad; }
-.service-content p { font-size: 18px; line-height: 1.6; color: #333; }
+.hero-services h2 { 
+    font-size: clamp(32px, 5vw, 48px); 
+    margin-bottom: 20px; 
+    font-weight: 700;
+}
 
-.how-it-works { background: #19191a; color: white; padding: 60px 20px; text-align: center; }
-.how-it-works h2 { color: #c0392b; margin-bottom: 30px; }
-.how-it-works ol { max-width: 700px; margin: auto; text-align: left; font-size: 18px; line-height: 1.8; }
-.how-it-works li { margin-bottom: 15px; }
+.hero-services p { 
+    font-size: 18px; 
+    margin-bottom: 35px; 
+    opacity: 0.9;
+}
 
-.inventory-banner { padding: 60px 20px; max-width: 800px; margin: auto; text-align: center; font-size: 18px; color: #333; }
-.inventory-banner h2 { color: #c0392b; margin-bottom: 20px; }
+.btn-book {
+    background: var(--white);
+    color: var(--primary-red);
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-block;
+}
 
-.contact-cta { padding: 60px 20px; text-align: center; background: #1a1919; color: white; }
-.contact-cta h2 { color: #c0392b; margin-bottom: 20px;}
-.contact-cta a.whatsapp-btn { display: inline-block; margin-top: 20px; padding: 15px 35px; background: #25D366; color: white; font-weight: bold; border-radius: 5px; font-size: 20px; transition: background 0.3s; }
-.contact-cta a.whatsapp-btn:hover { background: #128C7E; }
+.btn-book:hover {
+    background: var(--primary-red);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
 
-@media(max-width:768px) {
-    .service-item { flex-direction: column !important; }
-    .service-item img { margin-bottom: 20px; width: 100%; }
-    .service-content { padding: 20px; }
+/* ==========================================
+   SERVICES LIST (ALTERNATING ROWS)
+   ========================================== */
+.service-row {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 80px;
+    flex-wrap: wrap;
+}
+
+.service-row:nth-child(even) { flex-direction: row-reverse; }
+
+.service-img {
+    flex: 1;
+    min-width: 300px;
+}
+
+.service-img img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.service-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.service-text h3 {
+    font-size: 28px;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.service-text p {
+    line-height: 1.8;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   PROCESS SECTION (HOW IT WORKS)
+   ========================================== */
+.how-it-works {
+    background: var(--dark-bg);
+    background-color: #1a1a1a;
+    color: var(--white);
+    text-align: center;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.process-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px 25px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.process-card:hover {
+    background: var(--primary-red);
+    transform: translateY(-10px);
+}
+
+.process-number {
+    font-size: 40px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.2);
+    margin-bottom: 10px;
+}
+
+/* ==========================================
+   INVENTORY & WHATSAPP
+   ========================================== */
+.inventory-banner {
+    text-align: center;
+    background: var(--white);
+    border-top: 5px solid var(--primary-blue);
+}
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 15px 35px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.whatsapp-btn:hover { background: #128C7E; transform: scale(1.05); }
+
+/* ==========================================
+   RESPONSIVENESS
+   ========================================== */
+@media (max-width: 768px) {
+    .service-row { gap: 30px; text-align: center; }
+    .hero-services { padding: 80px 20px; }
+    .service-img img { height: 250px; }
 }
 </style>
 
+<!-- HERO -->
 <section class="hero-services">
-    <h2>Top Quality Car Services</h2>
-    <p>Your car deserves the best care. Book with trusted mechanics today!</p>
-    <!-- Dynamic link: If logged in, go to dashboard booking, else login -->
-    <a href="<?php echo isset($_SESSION['user_id']) ? 'user/book_repair.php' : 'login.php'; ?>">Book a Service</a>
-</section>
-
-<section class="services-list">
-    <div class="service-item">
-        <img src="assets/images/fat.jpeg" alt="Engine Repair">
-        <div class="service-content">
-            <h3><b><i>Engine Repair</i></b></h3>
-            <p>Full engine diagnostics and repairs by certified mechanics. Ensure your engine runs smoothly and efficiently.</p>
-        </div>
-    </div>
-
-    <div class="service-item">
-        <img src="assets/images/hit.jpeg" alt="Tire Replacement">
-        <div class="service-content">
-            <h3><b><i>Tire Replacement</i></b></h3>
-            <p>High-quality tire installation and balancing services. Stay safe on the road with perfectly fitted tires.</p>
-        </div>
-    </div>
-
-    <div class="service-item">
-        <img src="assets/images/sit.jpeg" alt="Oil & Fluids">
-        <div class="service-content">
-            <h3><b><i>Oil & Fluids</i></b></h3>
-            <p>Regular oil changes and fluid top-ups for smooth vehicle performance and longevity.</p>
-        </div>
-    </div>
-
-    <div class="service-item">
-        <img src="assets/images/mix.jpeg" alt="Full Inspection">
-        <div class="service-content">
-            <h3><b><i>Full Inspection</i></b></h3>
-            <p>Comprehensive vehicle check to ensure safety, reliability, and peace of mind for every journey.</p>
-        </div>
+    <div class="container">
+        <h2>Premium Automotive Solutions</h2>
+        <p>From precision diagnostics to genuine spare parts, we keep you moving safely.</p>
+        <a href="<?php echo isset($_SESSION['user_id']) ? 'user/book_repair.php' : 'login.php'; ?>" class="btn-book">
+            Book a Professional Service
+        </a>
     </div>
 </section>
 
-<section class="how-it-works">
-    <h2><b><i>How Our Website Works</i></b></h2>
-    <ol>
-        <li>Register or login as a user.</li>
-        <li>Select your car and service type from your dashboard.</li>
-        <li>Admin assigns a professional mechanic to your case.</li>
-        <li>Receive confirmation and track your repair status online!</li>
-    </ol>
+<!-- SERVICES LIST -->
+<section class="section-padding container">
+    <div class="service-row">
+        <div class="service-img">
+            <img src="assets/images/fat.jpeg" alt="Engine Repair">
+        </div>
+        <div class="service-text">
+            <h3>Engine Diagnostics & Repair</h3>
+            <p>Our certified mechanics use the latest OBD-II scanning technology to pinpoint hidden engine issues. Whether it is a timing belt replacement or a full engine overhaul, we ensure your vehicle returns to peak performance.</p>
+        </div>
+    </div>
+
+    <div class="service-row">
+        <div class="service-img">
+            <img src="assets/images/hit.jpeg" alt="Tire Service">
+        </div>
+        <div class="service-text">
+            <h3>Wheel & Tire Management</h3>
+            <p>Stay safe on the road with our high-quality tire services. We offer computer-aided wheel balancing, precision alignment, and a wide selection of durable tires for Cameroonian roads.</p>
+        </div>
+    </div>
+
+    <div class="service-row">
+        <div class="service-img">
+            <img src="assets/images/sit.jpeg" alt="Oil Fluids">
+        </div>
+        <div class="service-text">
+            <h3>Fluid & Lubricant Maintenance</h3>
+            <p>Routine oil changes are the lifeblood of your car. We provide premium synthetic and semi-synthetic oils, along with brake fluid flushes and coolant top-ups to prevent engine overheating.</p>
+        </div>
+    </div>
 </section>
 
-<section class="inventory-banner">
-    <h2><b><i>Inventory System</i></b></h2>
-    <p>We keep spare parts, tires, and fluids in stock to serve you faster. No long waits for repairs! You can view our available stock directly from the Inventory page.</p>
+<!-- HOW IT WORKS -->
+<section class="section-padding how-it-works">
+    <div class="container">
+        <h2 style="font-size: 32px;">The NCYMOTORS Process</h2>
+        <p style="opacity: 0.8;">How we handle your vehicle from booking to pickup</p>
+
+        <div class="process-grid">
+            <div class="process-card">
+                <div class="process-number">01</div>
+                <h4>Digital Booking</h4>
+                <p style="font-size: 14px; opacity: 0.7;">Register and book your service slot through our secure online portal.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">02</div>
+                <h4>Expert Diagnosis</h4>
+                <p style="font-size: 14px; opacity: 0.7;">A mechanic is assigned to inspect your car and log a digital report.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">03</div>
+                <h4>Quality Repair</h4>
+                <p style="font-size: 14px; opacity: 0.7;">We use genuine parts from our inventory to fix the identified issues.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">04</div>
+                <h4>Ready for Road</h4>
+                <p style="font-size: 14px; opacity: 0.7;">Get notified via the app once your car is ready for pickup.</p>
+            </div>
+        </div>
+    </div>
 </section>
 
-<section class="contact-cta">
-    <h2><b><i>Have Questions?</i></b></h2>
-    <p>Send us a message on WhatsApp and our support team will assist you immediately!</p>
-    <a href="https://wa.me/237652352417" target="_blank" class="whatsapp-btn">Message on WhatsApp</a>
+<!-- INVENTORY BANNER -->
+<section class="section-padding inventory-banner">
+    <div class="container">
+        <h2 style="color: var(--primary-red); margin-bottom: 20px;">Real-Time Inventory System</h2>
+        <p style="max-width: 700px; margin: 0 auto; line-height: 1.8; color: var(--text-muted);">
+            We maintain a large stock of genuine spare parts, high-performance tires, and essential fluids. 
+            Because our inventory is linked to our workshop, we can guarantee faster repair times without the long wait for parts.
+        </p>
+        <a href="inventory.php" style="color: var(--primary-blue); font-weight: 700; text-decoration: underline; display: block; margin-top: 20px;">
+            Browse Available Spare Parts →
+        </a>
+    </div>
+</section>
+
+<!-- WHATSAPP CTA -->
+<section class="section-padding" style="text-align: center; background: #fff;">
+    <div class="container">
+        <h2>Still Have Questions?</h2>
+        <p style="color: var(--text-muted);">Our technical support team is available for live consultations.</p>
+        <a href="https://wa.me/237652352417" target="_blank" class="whatsapp-btn">
+            Chat with an Expert on WhatsApp
+        </a>
+    </div>
 </section>
 
 <?php include("includes/footer.php"); ?>
