@@ -1,7 +1,10 @@
 <?php
 include("config/db.php");
-// ✅ Include Header
 include("includes/header.php");
+
+// BACKEND LOGIC: Fetch all parts that are currently in the catalog
+$query = "SELECT * FROM inventory ORDER BY part_name ASC";
+$result = $conn->query($query);
 ?>
 
 <style>
@@ -32,7 +35,6 @@ include("includes/header.php");
     min-height: 100vh;
 }
 
-/* Dark Overlay to make content pop */
 .inventory-overlay {
     background: linear-gradient(to right, rgba(0,0,0,0.85), rgba(0,0,0,0.65));
     min-height: 100vh;
@@ -43,12 +45,19 @@ include("includes/header.php");
     text-align: center;
     color: var(--white);
     font-size: clamp(30px, 5vw, 48px);
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     font-weight: 700;
 }
 
+.inventory-subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
 /* ==========================================
-   MODERN SEARCH BAR
+   SEARCH BAR
    ========================================== */
 .search-wrapper {
     display: flex;
@@ -66,11 +75,6 @@ include("includes/header.php");
     font-size: 16px;
     font-family: inherit;
     box-shadow: var(--shadow-heavy);
-    transition: var(--transition);
-}
-
-.search-wrapper input:focus {
-    box-shadow: 0 0 0 5px rgba(192, 57, 43, 0.3);
 }
 
 /* ==========================================
@@ -78,14 +82,12 @@ include("includes/header.php");
    ========================================== */
 .parts-grid {
     display: grid;
-    /* repeat(auto-fit) makes it automatically responsive */
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 30px;
     max-width: 1300px;
     margin: 0 auto;
 }
 
-/* --- PART CARD COMPONENT --- */
 .part-card {
     background: var(--white);
     border-radius: var(--radius-lg);
@@ -104,13 +106,13 @@ include("includes/header.php");
 
 .part-card img {
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: cover;
     border-bottom: 4px solid var(--primary-red);
 }
 
 .part-content {
-    padding: 20px;
+    padding: 25px;
     text-align: center;
     flex-grow: 1;
     display: flex;
@@ -121,14 +123,20 @@ include("includes/header.php");
     margin: 0 0 10px 0;
     color: var(--primary-blue);
     font-size: 20px;
-    font-weight: 600;
 }
 
 .part-card p {
     color: var(--text-muted);
     font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.part-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-red);
     margin-bottom: 20px;
-    line-height: 1.4;
 }
 
 /* --- BADGES --- */
@@ -146,146 +154,119 @@ include("includes/header.php");
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-.stock-badge.low {
-    background: var(--warning-orange);
-}
+.stock-badge.low { background: var(--warning-orange); }
+.stock-badge.out { background: #555; }
 
-/* --- REUSABLE BUTTON --- */
+/* --- BUTTON --- */
 .btn-request {
     margin-top: auto;
-    background: linear-gradient(135deg, var(--primary-red), var(--accent-red));
+    background: linear-gradient(135deg, var(--primary-blue), #003380);
     color: var(--white);
     border: none;
     padding: 12px;
     border-radius: var(--radius-sm);
     cursor: pointer;
     font-weight: 700;
-    font-size: 14px;
-    transition: var(--transition);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    transition: var(--transition);
 }
 
-.btn-request:hover {
-    filter: brightness(1.1);
-    transform: scale(1.02);
-}
+.btn-request:hover { opacity: 0.9; transform: scale(1.02); }
 
-/* ==========================================
-   MOBILE MEDIA QUERIES
-   ========================================== */
 @media (max-width: 768px) {
-    .inventory-overlay {
-        padding: 40px 20px;
-    }
-    
-    .inventory-container {
-        background-attachment: scroll; /* Fixed backgrounds jitter on mobile */
-    }
-
-    .parts-grid {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 20px;
-    }
+    .inventory-overlay { padding: 40px 20px; }
+    .inventory-container { background-attachment: scroll; }
 }
 </style>
 
 <div class="inventory-container">
     <div class="inventory-overlay">
         
-        <h1 class="inventory-title">Spare Parts Inventory</h1>
+        <h1 class="inventory-title">Spare Parts Catalog</h1>
+        <p class="inventory-subtitle">Browse our genuine parts. For availability and fitting, click "Enquire Now".</p>
 
         <div class="search-wrapper">
-            <input type="text" id="searchBar" placeholder="🔍 Search by name or category...">
+            <input type="text" id="searchBar" placeholder="🔍 Search parts (e.g. Battery, Tires)...">
         </div>
 
         <div class="parts-grid" id="partsGrid">
             
-            <!-- PART: Engine -->
-            <div class="part-card">
-                <span class="stock-badge">In Stock</span>
-                <img src="assets/images/da.jpeg" alt="Engine">
-                <div class="part-content">
-                    <h3>Engine Block</h3>
-                    <p>High quality durable car engine compatible with most sedans.</p>
-                    <button class="btn-request" onclick="requestPart('Engine Block')">Request Info</button>
-                </div>
-            </div>
+            <?php 
+            if($result && $result->num_rows > 0):
+                while($row = $result->fetch_assoc()): 
+                    // Dynamic Badge Logic
+                    $qty = $row['stock_qty'];
+                    $min = $row['min_stock_level'];
+                    
+                    if($qty <= 0) {
+                        $badge_text = "Out of Stock";
+                        $badge_class = "out";
+                    } elseif($qty <= $min) {
+                        $badge_text = "Limited Stock";
+                        $badge_class = "low";
+                    } else {
+                        $badge_text = "In Stock";
+                        $badge_class = "";
+                    }
+            ?>
+                <!-- START DYNAMIC CARD -->
+                <div class="part-card">
+                    <span class="stock-badge <?php echo $badge_class; ?>">
+                        <?php echo $badge_text; ?>
+                    </span>
+                    
+                    <!-- Use dynamic image from DB, fallback to placeholder if empty -->
+                    <img src="assets/images/<?php echo !empty($row['image_path']) ? $row['image_path'] : 'placeholder.png'; ?>" 
+                         alt="<?php echo htmlspecialchars($row['part_name']); ?>">
+                    
+                    <div class="part-content">
+                        <h3><?php echo htmlspecialchars($row['part_name']); ?></h3>
+                        <p><?php echo htmlspecialchars($row['description']); ?></p>
+                        
+                        <div class="part-price">
+                            <?php echo number_format($row['sell_price']); ?> CFA
+                        </div>
 
-            <!-- PART: Head Lamp -->
-            <div class="part-card">
-                <span class="stock-badge">In Stock</span>
-                <img src="assets/images/mir.jpeg" alt="Head Lamp">
-                <div class="part-content">
-                    <h3>LED Head Lamp</h3>
-                    <p>Crystal clear durability with advanced night-vision lighting.</p>
-                    <button class="btn-request" onclick="requestPart('LED Head Lamp')">Request Info</button>
+                        <!-- <button class="btn-request" onclick="requestPart('<?php echo addslashes($row['part_name']); ?>')">
+                            Enquire Now
+                        </button> -->
+                    </div>
                 </div>
-            </div>
+                <!-- END DYNAMIC CARD -->
 
-            <!-- PART: Brake Pad -->
-            <div class="part-card">
-                <span class="stock-badge low">Low Stock</span>
-                <img src="assets/images/pat.jpeg" alt="Brake Pad">
-                <div class="part-content">
-                    <h3>Performance Brake Pads</h3>
-                    <p>High performance ceramic pads for maximum safety.</p>
-                    <button class="btn-request" onclick="requestPart('Brake Pads')">Request Info</button>
+            <?php 
+                endwhile; 
+            else:
+            ?>
+                <div style="grid-column: 1/-1; text-align: center; color: white; padding: 50px;">
+                    <h3>Our catalog is currently being updated. Please check back later.</h3>
                 </div>
-            </div>
-
-            <!-- PART: Battery -->
-            <div class="part-card">
-                <span class="stock-badge">In Stock</span>
-                <img src="assets/images/sa.jpeg" alt="Car Battery">
-                <div class="part-content">
-                    <h3>Heavy Duty Battery</h3>
-                    <p>Long lasting 12V battery with 2 years warranty.</p>
-                    <button class="btn-request" onclick="requestPart('Car Battery')">Request Info</button>
-                </div>
-            </div>
-
-            <!-- PART: Tires -->
-            <div class="part-card">
-                <span class="stock-badge">In Stock</span>
-                <img src="assets/images/widh.jpeg" alt="Car Tires">
-                <div class="part-content">
-                    <h3>All-Terrain Tires</h3>
-                    <p>Strong durable tires for bumpy roads and long distance.</p>
-                    <button class="btn-request" onclick="requestPart('Car Tires')">Request Info</button>
-                </div>
-            </div>
-
-            <!-- PART: Shock Absorber -->
-            <div class="part-card">
-                <span class="stock-badge">In Stock</span>
-                <img src="assets/images/wha.jpeg" alt="Shock Absorber">
-                <div class="part-content">
-                    <h3>Hydraulic Shocks</h3>
-                    <p>Premium suspension system for a smooth driving experience.</p>
-                    <button class="btn-request" onclick="requestPart('Shock Absorber')">Request Info</button>
-                </div>
-            </div>
+            <?php endif; ?>
 
         </div>
     </div>
 </div>
 
 <script>
-// SEARCH LOGIC
+// LIVE SEARCH LOGIC
 document.getElementById("searchBar").addEventListener("keyup", function(){
     let filter = this.value.toLowerCase();
     let cards = document.querySelectorAll(".part-card");
     
     cards.forEach(card => {
-        // Search inside h3 and p tags
-        let text = card.querySelector(".part-content").innerText.toLowerCase();
-        card.style.display = text.includes(filter) ? "flex" : "none";
+        let title = card.querySelector("h3").innerText.toLowerCase();
+        let desc = card.querySelector("p").innerText.toLowerCase();
+        
+        if(title.includes(filter) || desc.includes(filter)) {
+            card.style.display = "flex";
+        } else {
+            card.style.display = "none";
+        }
     });
 });
 
 function requestPart(partName){
-    alert("Inquiry for '" + partName + "' has been sent. A mechanic will contact you shortly.");
+    alert("You have selected: " + partName + ". \n\nPlease visit our workshop or contact us via the 'Contact' page to finalize your request.");
 }
 </script>
 

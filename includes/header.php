@@ -2,6 +2,8 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+// Step 1: Detect current page for the "Active" highlight
+$current_page = basename($_SERVER['PHP_SELF']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,42 +15,18 @@ if (session_status() === PHP_SESSION_NONE) {
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
+    <!-- Step 2: Link to Master Stylesheet -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    
     <style>
-        /* ==========================================
-           REUSABLE VARIABLES & RESET
-           ========================================== */
-        :root {
-            --primary-red: #c0392b;
-            --secondary-red: #e74c3c;
-            --bg-light: #f4f6f9;
-            --text-dark: #333;
-            --white: #ffffff;
-            --transition: all 0.3s ease;
-            --shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a { text-decoration: none; transition: var(--transition); }
-
-        /* ==========================================
-           RESPONSIVE NAVIGATION BAR
-           ========================================== */
+        /* Header-specific styling using Global Variables */
         header {
             background: linear-gradient(90deg, var(--primary-red), var(--secondary-red));
-            padding: 15px 8%;
+            padding: 15px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: var(--white);
+            color: var(--text-white);
             position: sticky;
             top: 0;
             z-index: 2000;
@@ -60,9 +38,10 @@ if (session_status() === PHP_SESSION_NONE) {
             letter-spacing: 1px;
             margin: 0;
             font-size: 24px;
+            color: var(--text-white);
         }
 
-        /* Nav Menu Container */
+        /* Nav Menu */
         .nav-menu {
             display: flex;
             align-items: center;
@@ -70,37 +49,48 @@ if (session_status() === PHP_SESSION_NONE) {
         }
 
         .nav-menu a {
-            color: var(--white);
+            color: rgba(255, 255, 255, 0.8);
             margin-left: 25px;
             font-weight: 500;
             font-size: 15px;
             position: relative;
             padding: 5px 0;
+            transition: var(--transition);
         }
 
-        /* Hover Effect */
+        /* Hover & Active States */
+        .nav-menu a:hover, 
+        .nav-menu a.active {
+            color: var(--text-white);
+        }
+
         .nav-menu a::after {
             content: "";
             position: absolute;
             width: 0%;
             height: 2px;
-            background: var(--white);
+            background: var(--text-white);
             left: 0;
             bottom: -2px;
             transition: var(--transition);
         }
 
-        .nav-menu a:hover::after { width: 100%; }
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
 
+        /* Portal Button Styling */
         .btn-portal {
-            background: rgba(255,255,255,0.2);
-            padding: 8px 18px !important;
-            border-radius: 5px;
-            color: #fff !important;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px !important;
+            border-radius: var(--radius-md);
+            margin-left: 25px;
         }
         
-        .btn-portal:hover {
-            background: var(--white) !important;
+        .btn-portal:hover,
+        .btn-portal.active-btn {
+            background: var(--text-white) !important;
             color: var(--primary-red) !important;
         }
 
@@ -115,23 +105,22 @@ if (session_status() === PHP_SESSION_NONE) {
         .hamburger span {
             width: 25px;
             height: 3px;
-            background: var(--white);
+            background: var(--text-white);
             border-radius: 2px;
             transition: var(--transition);
         }
 
         /* ==========================================
-           RESPONSIVE BREAKPOINTS (Mobile View)
+           RESPONSIVE BREAKPOINTS
            ========================================== */
         @media (max-width: 992px) {
             header { padding: 15px 5%; }
-            
             .hamburger { display: flex; }
 
             .nav-menu {
                 position: absolute;
                 top: 100%;
-                left: -100%; /* Hidden by default */
+                left: -100%; 
                 flex-direction: column;
                 background: var(--primary-red);
                 width: 100%;
@@ -145,14 +134,23 @@ if (session_status() === PHP_SESSION_NONE) {
             .nav-menu.active { left: 0; }
 
             .nav-menu a {
-                margin: 20px 0;
+                margin: 15px 0;
                 font-size: 18px;
                 display: block;
             }
 
+            .nav-menu a::after { display: none; } /* Hide underline on mobile */
+
+            .nav-menu a.active {
+                background: rgba(255, 255, 255, 0.1);
+                width: 80%;
+                border-radius: var(--radius-md);
+                padding: 10px;
+            }
+
             .btn-portal {
-                width: 200px;
-                margin: 20px auto !important;
+                width: 80%;
+                margin: 15px auto !important;
             }
         }
     </style>
@@ -160,44 +158,44 @@ if (session_status() === PHP_SESSION_NONE) {
 <body>
 
 <header>
-    <a href="index.php" class="logo" style="color: white;"><h2>NCYMOTORS</h2></a>
+    <a href="index.php" style="text-decoration:none;">
+        <div class="logo"><h2>NCYMOTORS</h2></div>
+    </a>
 
-    <!-- Hamburger toggle -->
     <div class="hamburger" id="mobile-menu">
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
     </div>
 
     <nav class="nav-menu" id="nav-list">
-        <a href="index.php">Home</a>
-        <a href="about.php">About</a>
-        <a href="services.php">Services</a>
-        <a href="inventory.php">Inventory</a>
-        <a href="contact.php">Contact</a>
+        <!-- ternary operator checks if current_page matches link to add 'active' class -->
+        <a href="index.php" class="<?php echo ($current_page == 'index.php') ? 'active' : ''; ?>">Home</a>
+        <a href="about.php" class="<?php echo ($current_page == 'about.php') ? 'active' : ''; ?>">About</a>
+        <a href="services.php" class="<?php echo ($current_page == 'services.php') ? 'active' : ''; ?>">Services</a>
+        <a href="inventory.php" class="<?php echo ($current_page == 'inventory.php') ? 'active' : ''; ?>">Inventory</a>
+        <a href="contact.php" class="<?php echo ($current_page == 'contact.php') ? 'active' : ''; ?>">Contact</a>
         
         <?php if(isset($_SESSION['user_id'])): ?>
-            <!-- Dynamic Dashboard link based on role -->
             <?php 
-               $dash_url = "login.php"; // Default
+               // Determine Dashboard URL and check if it's the current location
+               $dash_url = "login.php"; 
+               $is_dash_active = (strpos($_SERVER['REQUEST_URI'], 'dashboard.php') !== false);
+
                if($_SESSION['user_role'] == 'admin') $dash_url = "admin/dashboard.php";
                elseif($_SESSION['user_role'] == 'mechanic') $dash_url = "mechanic/dashboard.php";
                elseif($_SESSION['user_role'] == 'user') $dash_url = "user/dashboard.php";
             ?>
-            <a href="<?php echo $dash_url; ?>" class="btn-portal" style="color: yellow !important;">Dashboard</a>
+            <a href="<?php echo $dash_url; ?>" class="btn-portal <?php echo ($is_dash_active) ? 'active-btn' : ''; ?>" style="color: yellow;">Dashboard</a>
         <?php else: ?>
-            <a href="login.php" class="btn-portal">Login</a>
+            <a href="login.php" class="btn-portal <?php echo ($current_page == 'login.php') ? 'active-btn' : ''; ?>">Login</a>
         <?php endif; ?>
     </nav>
 </header>
 
 <script>
-    // Script to toggle mobile menu
     const menu = document.querySelector('#mobile-menu');
     const menuLinks = document.querySelector('#nav-list');
 
     menu.addEventListener('click', function() {
-        menu.classList.toggle('is-active'); // For optional animation
         menuLinks.classList.toggle('active');
     });
 </script>

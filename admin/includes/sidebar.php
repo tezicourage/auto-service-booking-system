@@ -176,7 +176,7 @@ if(isset($conn)) {
             <span>🧑‍🔧 Assign Staff</span>
         </a>
         
-        <a href="../inventory.php" class="menu-item">
+        <a href="manage_inventory.php" class="menu-item">
             <span>📦 Manage Inventory</span>
         </a>
         

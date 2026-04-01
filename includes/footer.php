@@ -136,7 +136,7 @@
     <!-- The Copyright Bar -->
     <div class="footer-bottom">
         <p>&copy; <?php echo date("Y"); ?> <strong>NCYMOTORS Management System</strong> | All Rights Reserved.</p>
-        <p style="font-size: 10px; margin-top: 5px; opacity: 0.5;">Developed for HND Defense 2026</p>
+        <p style="font-size: 10px; margin-top: 5px; opacity: 0.5;">NCYMOTORS CARE FOR YOUR VEHICLE</p>
     </div>
 </footer>
 
